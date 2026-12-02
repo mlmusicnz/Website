@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oh My Darling Vinyl · Michael Llewellyn</title><link rel="stylesheet" href="style.css"><style>
+      /* ---- SHOWS PAGE (mock-up) ---- */
+      .tour { min-height: 100vh; padding: 28px max(16px, calc((100% - 1048px) / 2)) 48px; position: relative; }
+      .tour::after { content:""; position:absolute; inset:0; pointer-events:none; opacity: var(--grain); mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+      .top { display:flex; justify-content:space-between; align-items:baseline; }
+      .home { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700; letter-spacing:-.05em; font-size:1.5rem; color:var(--ink); text-decoration:none; }
+      .menu a { color:var(--ink); text-decoration:none; margin-left:18px; }
+      .menu a.on { border-bottom:1.5px solid var(--ink); }
+      .boxed { text-align:center; margin:64px 0 22px; }
+      .boxed span { border:1px solid var(--ink); padding:3px 10px; }
+
+      
+.frame{position:relative;aspect-ratio:16/9;background:#1d1f1a;overflow:hidden;mix-blend-mode:multiply}
+.frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 40% 45%,#55584d 0%,#2a2c25 55%,#141510 100%);filter:grayscale(1)}
+.frame b{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border:1.5px solid #f6f2e9;border-radius:50%}
+.frame b::after{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #f6f2e9;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.frame em{position:absolute;left:12px;bottom:10px;color:#f6f2e9;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-style:normal;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.screen{width:100%;margin:0 auto}.screen .frame{aspect-ratio:16/9}
+.cap{display:flex;justify-content:space-between;margin-top:10px}
+.dates{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);isolation:isolate}
+.show{position:relative;display:grid;grid-template-columns:56px 1fr 80px 120px;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid rgba(27,27,27,.3);color:var(--ink);text-decoration:none}
+.show::before{content:"";position:absolute;inset:0 -12px;z-index:-1;background:var(--panel-4);opacity:0;transition:opacity .35s}
+.show:hover::before,.show.on::before{opacity:.82}.show.on{color:#f6f2e9}
+.t{font-style:italic;font-size:1.35rem}.play{text-align:right;font-style:italic}
+@media(max-width:700px){.show{grid-template-columns:34px 1fr auto}.dur{display:none}}body,.tour{background:url(images/paper-aged3.jpg) center top/100% auto repeat-y, #fcfaf6} .tour::after{opacity:.2}
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;margin:56px 0 18px;gap:16px}
+.head h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.05em;line-height:.9;font-size:clamp(2.6rem,6vw,4.6rem);margin:0}
+.head .stamp{transform:rotate(-3deg)} .foot{display:flex;justify-content:space-between;margin-top:56px}
+
+.frame{display:block;width:100%;border:0;padding:0;cursor:pointer;background-size:cover;background-position:center;mix-blend-mode:normal}
+.frame::before{background:rgba(20,21,16,.28);filter:none;transition:background .35s}
+.frame:hover::before{background:rgba(20,21,16,.08)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style><style>
+.sleeve{background:#fbfaf6;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px -18px rgba(40,30,10,.35);padding:4.5% 6% 0;position:relative}
+.corner{display:flex;justify-content:space-between;gap:16px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.82rem;color:#2a2a2a}
+.corner.low{justify-content:flex-start;gap:34px}.corner.low .m{margin-left:auto}
+.sleeve .plate{margin:22px 0 24px!important}
+.plate{aspect-ratio:3/2;overflow:hidden;background:#fff;display:block!important;padding:0!important;margin:0!important;width:100%;max-width:none;position:static;transform:none}.plate img{width:100%;height:100%;object-fit:cover;display:block}
+.plate.vinyl img{object-fit:contain;transform:scale(1.05)}
+.buy{position:relative;display:grid;grid-template-columns:1fr auto 60px;align-items:baseline;gap:12px;padding:13px 0;margin-top:22px;border-top:1px solid rgba(27,27,27,.35);color:var(--ink);text-decoration:none;isolation:isolate}
+.buy::before{content:"";position:absolute;inset:0 -9.3%;z-index:-1;background:var(--panel-3);opacity:0;transition:opacity .35s}
+.buy:hover::before,.buy.demo::before{opacity:.82}
+.price{font-style:italic;font-size:1.3rem}.go{text-align:right;font-style:italic}
+.intro{display:flex;justify-content:space-between;align-items:end;margin:56px 0 26px}
+.intro h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.05em;line-height:.9;font-size:clamp(2.6rem,6vw,4.6rem);margin:0}
+.foot{display:flex;justify-content:space-between;margin-top:56px}
+@media(max-width:700px){.corner.low{gap:14px;flex-wrap:wrap}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:34px}.plate{aspect-ratio:1/1}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.btn{display:block;width:100%;text-align:center;background:var(--ink);color:#fcfaf6;text-decoration:none;padding:15px 0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;border:0;cursor:pointer;transition:background .3s}
+.btn:hover{background:var(--panel-1);color:var(--ink)}
+.sizes{display:flex;gap:8px;margin:6px 0 20px}.sizes span{border:1px solid var(--ink);min-width:40px;text-align:center;padding:7px 0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.78rem;cursor:pointer}.sizes span.on{background:var(--ink);color:#fcfaf6}
+.specs{list-style:none;padding:0;margin:22px 0;border-top:1.5px solid var(--ink)}.specs li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(27,27,27,.22);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.78rem;letter-spacing:.04em}
+.ship{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.72rem;opacity:.7;margin-top:12px;line-height:1.5}
+.lbl{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin:0}
+.item{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;margin:60px 0 90px;align-items:start}
+.item .main img{width:100%;display:block}.thumbs{display:flex;gap:10px;margin-top:10px}.thumbs img{width:72px;height:72px;object-fit:cover;opacity:.6;cursor:pointer}.thumbs img.on{opacity:1}
+.item h1{font-style:italic;font-weight:400;font-size:2.4rem;margin:8px 0 2px;line-height:1}.price{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:1.1rem;margin:10px 0 24px}
+@media(max-width:760px){.item{grid-template-columns:1fr;gap:26px}}
+</style></head><body><main class="tour lift"><div class="top"><a class="home" href="index.html">michael llewellyn<span class="dot">.</span></a>
+<nav class="menu tiny"><a href="listen.html">Listen</a><a href="tour.html">Shows</a><a class="on" href="merch.html">Merch</a><a href="watch.html">Watch</a><a href="contact.html">Contact</a></nav></div>
+<a class="back tiny" href="merch.html">← All merch</a>
+<article class="item"><div class="main"><img id="big" src="images/merch/omd-vinyl.jpg" alt="Oh My Darling Vinyl"><div class="thumbs"><img class="on" src="images/merch/omd-vinyl.jpg" alt=""><img src="images/omd/vinyl.jpg" alt=""><img src="images/omd/beret.jpg" alt=""></div></div>
+<div><p class="lbl">Item 01 · Vinyl LP</p><h1>&lsquo;Oh My Darling&rsquo;<span class="dot">.</span></h1><p class="price">$50 NZD</p>
+<p>[Michael&rsquo;s few lines about the record go here.]</p><ul class="specs"><li><span>Format</span><span>12-inch LP, black vinyl</span></li><li><span>Tracks</span><span>10 · Side A + Side B</span></li><li><span>Includes</span><span>Download code</span></li><li><span>Ships</span><span>From Aotearoa</span></li></ul><a class="btn" href="https://buy.stripe.com/test_3cIcMY8Vi3xr2ZRfGB5Vu01">Buy · $50</a><p class="ship">NZ Post $8 · or pick up free at a show · Secure checkout by Stripe</p></div></article></main>
+<!-- THE NEWSLETTER. It sits underneath the poster above.
+         When you scroll down, the poster slides up and away and this is revealed. -->
+    <section class="newsletter" id="newsletter">
+      <img class="hand-name" src="images/name-handwritten.png" alt="Michael Llewellyn, handwritten">
+      <h2 class="hand">newsletter<span class="dot">.</span></h2>
+      <p class="hand small">early drops, photos, ramblings &amp; dreams.</p>
+      <!-- Sign-up is one tap: it opens Michael's Substack subscribe page. -->
+      <a class="signup-link hand" href="https://michaelllewellyn.substack.com/subscribe" target="_blank" rel="noopener">sign me up</a>
+
+      <p class="tiny newsletter-foot">On Substack. Unsubscribe any time.</p>
+    </section>
+
+  <script>document.querySelectorAll(".thumbs img").forEach(t=>t.addEventListener("click",()=>{document.getElementById("big").src=t.src;document.querySelectorAll(".thumbs img").forEach(x=>x.classList.toggle("on",x===t))}));</script>
+</body></html>

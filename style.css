@@ -303,3 +303,10 @@ a.buy-row:hover::before, .plat:hover::before { opacity: .82; }
   border-bottom: 2px solid var(--ink); transition: color .2s, border-color .2s;
 }
 .signup-link:hover, .signup-link:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+
+/* Phones: the top menu drops under the name so nothing runs off the edge */
+@media (max-width: 560px) {
+  html .top { flex-wrap: wrap; }
+  html .top .menu { width: 100%; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  html .top .menu a { margin-left: 0; }
+}
