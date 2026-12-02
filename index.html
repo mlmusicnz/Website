@@ -7,38 +7,53 @@
     <!-- This line pulls in style.css, which holds all the colours, fonts and layout. -->
     <link rel="stylesheet" href="style.css">
   </head>
-  <body>
+  <body class="home">
 
-    <!-- The background: your pool photo, turned into a slow looping water video.
-         "muted autoplay loop playsinline" = plays by itself, silently, forever, also on iPhones.
-         The poster is the still photo, shown while the video loads. -->
-    <video class="bg" src="video/pool.mp4" poster="video/pool-poster.jpg" muted autoplay loop playsinline></video>
+    <!-- The home page is laid out like a printed poster on old paper (concept B, "Two of five photos"). -->
+    <main class="sheet">
 
-    <h1 class="name">michael llewellyn.</h1>
+      <!-- Photo 1: the pool photo turned into a halftone print (dots), a still image. -->
+      <div class="photo photo-halftone" role="img" aria-label="Halftone print of the pool photo"></div>
 
-    <!-- The four panels. Each one is a link (<a>) with a symbol and a word.
-         The symbols are your drawings from Drive (Final Symbols), in the images folder. -->
-    <main class="panels">
+      <!-- Photo 2: the moving pool video, cropped in close.
+           "muted autoplay loop playsinline" = plays by itself, silently, forever, also on iPhones. -->
+      <div class="photo photo-video">
+        <video src="video/pool.mp4" poster="video/pool-poster.jpg" muted autoplay loop playsinline></video>
+      </div>
 
-      <a class="panel" href="#">  <!-- TODO: Bandcamp / streaming link -->
-        <span class="symbol" style="--img: url(images/symbol-stalin.png)" role="img" aria-label="Stalin symbol"></span>
-        <span class="label">Listen</span>
-      </a>
+      <!-- Your name and the little caption underneath it -->
+      <div class="title">
+        <h1 class="name">michael llewellyn.</h1>
+        <p class="tiny">Two of five photos.<br>Strange Horses, out 2027.</p>
+      </div>
 
-      <a class="panel" href="tour.html">
-        <span class="symbol" style="--img: url(images/symbol-the-lock.png)" role="img" aria-label="The Lock symbol"></span>
-        <span class="label">Shows</span>
-      </a>
+      <!-- The four buttons. Each one is a link (<a>) with a symbol and a word.
+           The symbols are your drawings from Drive (Final Symbols), in the images folder. -->
+      <nav class="panels">
+        <a class="panel" href="#">  <!-- TODO: Bandcamp / streaming link -->
+          <span class="symbol" style="--img: url(images/symbol-stalin.png)" role="img" aria-label="Stalin symbol"></span>
+          <span class="label">Listen</span>
+        </a>
+        <a class="panel" href="tour.html">
+          <span class="symbol" style="--img: url(images/symbol-the-lock.png)" role="img" aria-label="The Lock symbol"></span>
+          <span class="label">Shows</span>
+        </a>
+        <a class="panel" href="merch.html">
+          <span class="symbol" style="--img: url(images/symbol-in-ways.png)" role="img" aria-label="In Ways symbol"></span>
+          <span class="label">Merch</span>
+        </a>
+        <a class="panel" href="#">  <!-- TODO: Substack link -->
+          <span class="symbol" style="--img: url(images/symbol-im-gorgeous.png)" role="img" aria-label="I'm Gorgeous symbol"></span>
+          <span class="label">Newsletter</span>
+        </a>
+      </nav>
 
-      <a class="panel" href="merch.html">
-        <span class="symbol" style="--img: url(images/symbol-in-ways.png)" role="img" aria-label="In Ways symbol"></span>
-        <span class="label">Merch</span>
-      </a>
+      <!-- The little orange stamp. Change the words to whatever's news. -->
+      <p class="stamp tiny">New single · Fri 11 Dec</p>
 
-      <a class="panel" href="#">  <!-- TODO: Substack link -->
-        <span class="symbol" style="--img: url(images/symbol-im-gorgeous.png)" role="img" aria-label="I'm Gorgeous symbol"></span>
-        <span class="label">Newsletter</span>
-      </a>
+      <!-- Small print in the bottom corners -->
+      <p class="foot-left tiny">01 / 05</p>
+      <p class="foot-right tiny">MMXXVII</p>
 
     </main>
 

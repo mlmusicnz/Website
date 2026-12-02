@@ -9,102 +9,134 @@
 @font-face { font-family: "PP Editorial"; src: url("fonts/PPEditorialOld-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "PP Editorial"; src: url("fonts/PPEditorialOld-Ultralight.woff2") format("woff2"); font-weight: 200; font-style: normal; font-display: swap; }
 
-/* ---- The four panel colours. PLACEHOLDERS: swap these for yours. ---- */
+/* ---- Colours. The four button colours show when you hover. ---- */
 :root {
-  --panel-1: #d7683f;   /* Listen (from your Affinity file) */
-  --panel-2: #d9b56a;   /* Shows */
-  --panel-3: #4f6b4a;   /* Merch */
-  --panel-4: #8fa3b8;   /* Newsletter */
+  --paper: #e8e2d4;     /* the old-paper background */
   --ink: #1b1b1b;       /* colour of the text AND the drawings */
+  --accent: #d7683f;    /* the orange: Listen button and the stamp */
+  --panel-1: #d7683f;   /* Listen */
+  --panel-2: #d9b56a;   /* Shows      (placeholder) */
+  --panel-3: #4f6b4a;   /* Merch      (placeholder) */
+  --panel-4: #8fa3b8;   /* Newsletter (placeholder) */
+  --grain: 0.35;        /* paper grain strength (0 = none) */
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; }
 body {
   font-family: "PP Editorial", Georgia, serif;
-  background: #111;
+  background: var(--paper);
   color: var(--ink);
 }
 
-/* ---- Home page: your name, floating over the panels ---- */
-.name {
-  position: fixed; top: 58px; left: 0; right: 0;
-  text-align: center; margin: 0; z-index: 2;
-  pointer-events: none;   /* clicks go through to the panels */
+/* Tiny printed text: captions, page numbers, dates */
+.tiny {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.5;
+  margin: 0;
 }
-/* Your name: heavy, tight, lowercase, like the "melchior." reference */
+
+/* ============================================================
+   HOME PAGE: a grid, like a printed poster.
+   Two photos on top; name on the left and buttons on the right underneath.
+   ============================================================ */
+.sheet {
+  max-width: 1080px; min-height: 100vh; margin: 0 auto;
+  padding: 120px 16px 40px;
+  display: grid; gap: 20px 40px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "halftone video"
+    "title    panels"
+    ".        stamp"
+    "fl       fr";
+  grid-template-rows: auto auto 1fr auto;
+}
+.photo-halftone { grid-area: halftone; }
+.photo-video    { grid-area: video; }
+.title          { grid-area: title; }
+.panels         { grid-area: panels; }
+.stamp          { grid-area: stamp; }
+.foot-left      { grid-area: fl; align-self: end; }
+.foot-right     { grid-area: fr; align-self: end; text-align: right; }
+
+/* The two photos: same size, a bit wider than tall */
+.photo { aspect-ratio: 520 / 440; overflow: hidden; }
+.photo-halftone {
+  background: url("images/pool-halftone.png") 58% 40% / cover;
+  mix-blend-mode: multiply;   /* lets the paper show through the dots */
+}
+.photo-video video {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 75% 50%;
+  transform: scale(1.7); transform-origin: 78% 42%;   /* zooms in on you, like the concept */
+  filter: grayscale(1) brightness(1.05) contrast(1.05);
+}
+
+/* Your name: heavy, tight, lowercase, with the full stop */
 .name {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-weight: 700; text-transform: lowercase;
-  font-size: clamp(2rem, 3.8vw, 3.6rem); letter-spacing: -0.045em; line-height: 1;
-  color: var(--ink);
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem); letter-spacing: -0.05em; line-height: 1;
+  margin: 18px 0 14px;
 }
 
-/* ---- The four panels: side by side on a computer ---- */
-.panels {
-  position: relative; z-index: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  height: 100vh;
-}
+/* ---- The four buttons in a row ---- */
+.panels { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 18px; align-self: start; }
 .panel {
-  position: relative;      /* so the colour layer can sit inside it */
-  display: block;
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 16px 4px 14px;
   color: var(--ink); text-decoration: none;
+  border-left: 1px solid rgba(27, 27, 27, 0.2);
 }
-/* Symbol sits a little below the middle, the word sits low, like your Affinity layout */
-.panel .symbol { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); }
-.panel .label  { position: absolute; left: 0; right: 0; top: 87.5%; transform: translateY(-50%); text-align: center; }
-/* The colour layer: invisible until your mouse is over the panel, then fades in at 82% */
+.panel:first-child { border-left: 0; }
+/* The colour layer: Listen's is always on; the others fade in when your mouse is over them */
 .panel::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: var(--panel-colour);
-  opacity: 0; transition: opacity 0.5s ease;
+  opacity: 0; transition: opacity 0.4s ease;
 }
 .panel:hover::before, .panel:focus-visible::before { opacity: 0.82; }
 .panel:nth-child(1) { --panel-colour: var(--panel-1); }
+.panel:nth-child(1)::before { opacity: 0.82; }
 .panel:nth-child(2) { --panel-colour: var(--panel-2); }
 .panel:nth-child(3) { --panel-colour: var(--panel-3); }
 .panel:nth-child(4) { --panel-colour: var(--panel-4); }
-
-
-/* Phones can't hover, so there the colour sits faintly all the time */
-@media (hover: none) { .panel::before { opacity: 0.45; } }
-
-/* Your balance: only Listen and Merch show their word; Shows and Newsletter reveal theirs on hover */
-@media (hover: hover) {
-  .panel:nth-child(2) .label, .panel:nth-child(4) .label { opacity: 0; transition: opacity 0.5s ease; }
-  .panel:nth-child(2):hover .label, .panel:nth-child(4):hover .label { opacity: 1; }
-}
-
-/* The pool video, filling the screen behind the panels */
-.bg {
-  position: fixed; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; object-position: 62% center;   /* keeps you in frame on phones */
-  z-index: -2;
-}
+.panels { isolation: isolate; }   /* keeps the colour layers behind the drawings */
 
 .symbol {
-  width: clamp(140px, 16.5vw, 260px); aspect-ratio: 1;
+  width: clamp(44px, 5vw, 62px); aspect-ratio: 1;
   background-color: var(--ink);
   -webkit-mask: var(--img) center / contain no-repeat;
           mask: var(--img) center / contain no-repeat;
 }
-.label  { font-style: italic; font-size: clamp(1.4rem, 2.4vw, 2.2rem); }
+.label { font-style: italic; font-size: clamp(1rem, 1.6vw, 1.25rem); }
 
-/* ---- On a tablet: two by two ---- */
-@media (max-width: 900px) {
-  .panels { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+/* The orange stamp, a little crooked like it was stamped by hand */
+.stamp {
+  justify-self: start; align-self: center;
+  color: var(--accent); border: 1.5px solid var(--accent);
+  padding: 3px 8px; font-weight: 700;
+  transform: rotate(-3deg);
 }
-/* ---- On a phone: stacked, one under the other ---- */
-@media (max-width: 560px) {
-  .name { position: absolute; }
-  .panels { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); height: 100svh; }
-  .panel .symbol { width: 88px; }
-  .name { font-size: 2rem; }
-  .panel .symbol { top: 50%; }
-  .panel .label { top: 88%; font-size: 1.3rem; }
-  .panel:first-child .symbol { top: 57%; }  /* room for your name */
+
+/* ---- On a phone: everything in one column ---- */
+@media (max-width: 700px) {
+  .sheet {
+    padding-top: 32px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "title    title"
+      "video    video"
+      "panels   panels"
+      "halftone halftone"
+      "stamp    stamp"
+      "fl       fr";
+    grid-template-rows: auto;
+  }
+  .name { margin-top: 0; }
+  .panels { margin-top: 0; }
+  .label { font-size: 0.95rem; }
 }
 
 /* ---- Inside pages (Shows, Merch) for now ---- */
@@ -113,43 +145,11 @@ body {
 .page h1 { font-weight: 200; font-size: 3rem; }
 
 /* ============================================================
-   HAZE — a soft, sun-faded film feel laid over the whole page.
-   Three layers, all see-through, and none of them block clicks.
-   Turn any one off by deleting its block, or tweak the numbers.
+   PAPER GRAIN — a fine speckle over the whole page, like
+   printed paper. Doesn't block clicks. Change --grain above.
    ============================================================ */
-:root {
-  --haze-glow: 0;    /* warm light bleeding in (0 = none, 1 = strong) */
-  --haze-grain: 0.22;   /* film grain amount */
-  --haze-fade: 0;    /* darker, softer edges */
-}
-
-/* 1. Wash the colours out a touch, like old film stock */
-.panels { filter: saturate(0.82) contrast(0.92) brightness(1.03); }
-.bg { filter: grayscale(1) sepia(0.1) brightness(1.14) contrast(1.02); }   /* bright, punchy black and white, like your Affinity version */
-
-/* 2. Warm glow + soft vignette */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none;
-  background:
-    radial-gradient(ellipse at 30% 20%, rgba(255, 228, 190, var(--haze-glow)), transparent 60%),
-    radial-gradient(ellipse at center, transparent 45%, rgba(40, 25, 15, var(--haze-fade)) 100%);
-  mix-blend-mode: soft-light;
-}
-
-/* 3. Film grain: a tiny noise pattern drawn by the browser */
 body::after {
-  content: ""; position: fixed; inset: -50%; z-index: 4; pointer-events: none;
-  opacity: var(--haze-grain);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-  animation: grain 0.8s steps(4) infinite;   /* makes the grain flicker gently, like film */
+  content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none;
+  opacity: var(--grain); mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-@keyframes grain {
-  0%   { transform: translate(0, 0); }
-  25%  { transform: translate(-3%, 2%); }
-  50%  { transform: translate(2%, -3%); }
-  75%  { transform: translate(-2%, -1%); }
-  100% { transform: translate(0, 0); }
-}
-/* People who've asked their device for less motion get still grain */
-@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
