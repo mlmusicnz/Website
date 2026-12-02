@@ -12,13 +12,13 @@
 
 /* ---- Colours. The four button colours show when you hover. ---- */
 :root {
-  --paper: #e8e2d4;     /* the old-paper background */
+  --paper: #f1eadb;     /* the old-paper background */
   --ink: #1b1b1b;       /* colour of the text AND the drawings */
-  --accent: #d7683f;    /* the orange: Listen button and the stamp */
-  --panel-1: #d7683f;   /* Listen */
-  --panel-2: #d9b56a;   /* Shows      (placeholder) */
-  --panel-3: #4f6b4a;   /* Merch      (placeholder) */
-  --panel-4: #8fa3b8;   /* Newsletter (placeholder) */
+  --accent: #f28c38;    /* the orange: used for the stamp */
+  --panel-1: #f28c38;   /* Listen: orange */
+  --panel-2: #c8442a;   /* Shows: red */
+  --panel-3: #e9d29a;   /* Merch: cream */
+  --panel-4: #4b5e3f;   /* Watch: green */
   --grain: 0.35;        /* paper grain strength (0 = none) */
 }
 
