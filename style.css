@@ -1,0 +1,73 @@
+/* ============================================================
+   style.css — how the whole site LOOKS.
+   Every page links to this one file, so a change here
+   changes the look everywhere.
+   ============================================================ */
+
+/* ---- Your fonts (from Drive: PP Editorial Old) ---- */
+@font-face { font-family: "PP Editorial"; src: url("fonts/PPEditorialOld-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "PP Editorial"; src: url("fonts/PPEditorialOld-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "PP Editorial"; src: url("fonts/PPEditorialOld-Ultralight.woff2") format("woff2"); font-weight: 200; font-style: normal; font-display: swap; }
+
+/* ---- The four panel colours. PLACEHOLDERS: swap these for yours. ---- */
+:root {
+  --panel-1: #b5532f;   /* Listen */
+  --panel-2: #d9b56a;   /* Shows */
+  --panel-3: #4f6b4a;   /* Merch */
+  --panel-4: #2e3a55;   /* Newsletter */
+  --ink: #f4eee2;       /* text colour on the panels */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: "PP Editorial", Georgia, serif;
+  background: #111;
+  color: var(--ink);
+}
+
+/* ---- Home page: your name, floating over the panels ---- */
+.name {
+  position: fixed; top: 24px; left: 0; right: 0;
+  text-align: center; margin: 0; z-index: 2;
+  font-weight: 200; font-size: clamp(1.6rem, 4vw, 3rem); letter-spacing: 0.02em;
+  pointer-events: none;   /* clicks go through to the panels */
+}
+
+/* ---- The four panels: side by side on a computer ---- */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 100vh;
+}
+.panel {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  color: var(--ink); text-decoration: none;
+  background-size: cover; background-position: center;
+  transition: filter 0.3s;
+}
+.panel:hover { filter: brightness(1.12); }
+.panel:nth-child(1) { background-color: var(--panel-1); /* background-image: url("images/texture-1.jpg"); */ }
+.panel:nth-child(2) { background-color: var(--panel-2); /* background-image: url("images/texture-2.jpg"); */ }
+.panel:nth-child(3) { background-color: var(--panel-3); /* background-image: url("images/texture-3.jpg"); */ }
+.panel:nth-child(4) { background-color: var(--panel-4); /* background-image: url("images/texture-4.jpg"); */ }
+
+.symbol { width: 72px; height: 72px; }   /* the little icon in each panel */
+.label  { font-style: italic; font-size: clamp(1.4rem, 2.4vw, 2.2rem); }
+
+/* ---- On a tablet: two by two ---- */
+@media (max-width: 900px) {
+  .panels { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+}
+/* ---- On a phone: stacked, one under the other ---- */
+@media (max-width: 560px) {
+  .name { position: absolute; }
+  .panels { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); height: 100svh; }
+  .symbol { width: 48px; height: 48px; }
+  .panel:first-child { padding-top: 56px; }  /* room for your name */
+}
+
+/* ---- Inside pages (Shows, Merch) for now ---- */
+.page { max-width: 720px; margin: 0 auto; padding: 48px 16px; }
+.page a { color: var(--ink); }
+.page h1 { font-weight: 200; font-size: 3rem; }
