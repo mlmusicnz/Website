@@ -32,7 +32,7 @@ body {
   text-align: center; margin: 0; z-index: 2;
   font-family: Arial, Helvetica, sans-serif;   /* your name in Arial */
   text-transform: uppercase;                   /* ALL CAPS */
-  font-weight: 400; font-size: clamp(1.4rem, 3.2vw, 2.4rem); letter-spacing: 0.08em;
+  font-weight: 700; font-size: clamp(1.4rem, 3.2vw, 2.4rem); letter-spacing: 0.08em;   /* 700 = bold */
   pointer-events: none;   /* clicks go through to the panels */
 }
 
