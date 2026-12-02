@@ -12,7 +12,7 @@
 
 /* ---- Colours. The four button colours show when you hover. ---- */
 :root {
-  --paper: #ece2cc;     /* the old-paper colour, under the aged paper texture */
+  --paper: #f6f2e9;     /* the old-paper colour, under the aged paper texture */
   --paper-texture: url("images/paper-aged3.jpg") center top / 100% auto repeat-y;
   --ink: #1b1b1b;       /* colour of the text AND the drawings */
   --accent: #f28c38;    /* the orange: used for the stamp */
