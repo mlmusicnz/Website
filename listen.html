@@ -85,9 +85,9 @@
         const d = i - pos;                            // >0 = behind, 0 = front, <0 = being pulled away
         let y, s, o = 1;
         if (d >= 0) { y = -d * 60; s = 1 - d * 0.05; }
-        else {      // the front print lifts up and away, like flicking through a stack
+        else {      // the front print comes towards you, then is gone, and the next one is in front (like the reference video)
           const t = Math.min(1, -d);
-          y = -t * 520; s = 1 + t * 0.1; o = t < 0.45 ? 1 : 1 - (t - 0.45) / 0.15;
+          y = t * 50; s = 1 + t * 0.12; o = t < 0.55 ? 1 : Math.max(0, 1 - (t - 0.55) / 0.06);
         }
         c.style.transform = `translateY(${y}px) scale(${s})`;
         c.style.opacity = Math.max(0, o);
