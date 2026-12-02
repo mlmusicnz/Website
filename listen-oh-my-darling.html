@@ -5,7 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Oh My Darling · Michael Llewellyn</title>
     <link rel="stylesheet" href="style.css">
-  </head>
+  <style>
+.player{margin:22px 0 26px}
+.pl-head{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;padding:0 0 12px}
+.pl-btn{width:46px;height:46px;border-radius:50%;border:0;background:var(--panel-1);display:flex;gap:5px;align-items:center;justify-content:center;cursor:pointer}
+.pl-btn .tri{width:0;height:0;border-left:15px solid var(--ink);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.pl-btn.playing .tri{width:14px;height:16px;border:0;margin:0;background:linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 9px,var(--ink) 9px)}
+.pl-now{font-style:italic;font-size:1.35rem;margin:0;line-height:1.1}
+.tracks{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);isolation:isolate}
+.trk{position:relative;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(27,27,27,.22);cursor:pointer}
+.trk::before{content:"";position:absolute;inset:0 -10px;z-index:-1;background:var(--panel-1);opacity:0;transition:opacity .3s}
+.trk:hover::before{opacity:.35}.trk.on::before{opacity:.82}
+.trk .n,.trk .d{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.68rem;letter-spacing:.06em}
+.trk .tt{font-style:italic;font-size:1.05rem}
+.trk .bar{position:absolute;left:-10px;bottom:-1px;height:2px;background:var(--ink);width:0}
+</style></head>
   <body>
 
   <main class="lift record-page" id="top">
@@ -34,6 +48,11 @@
             <span class="what">Vinyl LP</span><span class="price">$50</span><span class="go">buy</span>
           </a>
           </div>
+<div class="player" id="player" data-album="Oh My Darling" data-art="images/records/oh-my-darling.jpg">
+ <div class="pl-head"><button class="pl-btn" id="plBtn" aria-label="Play"><span class="tri"></span></button><div><p class="tiny" id="plWhat" style="margin:0">Play the record · 10 songs</p><p class="pl-now" id="plNow">Oh My Darling</p></div><span class="tiny pl-len" id="plLen">43:13</span></div>
+ <ol class="tracks"><li class="trk" data-src="audio/oh-my-darling/01.mp3"><span class="n">01</span><span class="tt">Doolie</span><span class="d">4:18</span><i class="bar"></i></li><li class="trk" data-src="audio/oh-my-darling/02.mp3"><span class="n">02</span><span class="tt">Another Guy</span><span class="d">3:46</span><i class="bar"></i></li><li class="trk" data-src="audio/oh-my-darling/03.mp3"><span class="n">03</span><span class="tt">Sunny Dayzzz</span><span class="d">3:47</span><i class="bar"></i></li><li class="trk" data-src="audio/oh-my-darling/04.mp3"><span class="n">04</span><span class="tt">Blue Dress</span><span class="d">3:28</span><i class="bar"></i></li><li class="trk" data-src="audio/oh-my-darling/05.mp3"><span class="n">05</span><span class="tt">Mikaela</span><span class="d">5:09</span><i class="bar"></i></li><li class="trk" data-src="audio/oh-my-darling/06.mp3"><span class="n">06</span><span class="tt">Oh My Darling</span><span class="d">5:50</span><i class="bar"></i></li><li class="trk" data-src="audio/oh-my-darling/07.mp3"><span class="n">07</span><span class="tt">Whangamatā</span><span class="d">3:44</span><i class="bar"></i></li><li class="trk" data-src="audio/oh-my-darling/08.mp3"><span class="n">08</span><span class="tt">Lover</span><span class="d">3:07</span><i class="bar"></i></li><li class="trk" data-src="audio/oh-my-darling/09.mp3"><span class="n">09</span><span class="tt">Time It Ain’t Easy</span><span class="d">3:49</span><i class="bar"></i></li><li class="trk" data-src="audio/oh-my-darling/10.mp3"><span class="n">10</span><span class="tt">Lady Bug</span><span class="d">6:11</span><i class="bar"></i></li></ol>
+ <audio id="plAudio" preload="none"></audio>
+</div>
           <div class="plats">
             <a class="plat" href="https://michaelllewellyn.bandcamp.com/music" target="_blank" rel="noopener" title="Bandcamp">
               <span class="plat-icon" style="--img:url(images/icons/bandcamp.svg)" aria-hidden="true"></span><span class="plat-name">Bandcamp</span>
@@ -110,5 +129,47 @@
       <p class="tiny newsletter-foot">On Substack. Unsubscribe any time.</p>
     </section>
 
-  </body>
+  <script>
+// THE PLAYER. One audio element plays the whole record in order.
+// It keeps going with the phone locked, and shows the song + cover on the lock screen.
+(function(){
+  const pl=document.getElementById('player'); if(!pl) return;
+  const audio=document.getElementById('plAudio'), btn=document.getElementById('plBtn');
+  const now=document.getElementById('plNow'), what=document.getElementById('plWhat'), len=document.getElementById('plLen');
+  const rows=[...pl.querySelectorAll('.trk')]; let cur=-1;
+  const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'';
+  function load(i,play=true){
+    cur=(i+rows.length)%rows.length; const r=rows[cur];
+    rows.forEach(x=>{x.classList.remove('on');x.querySelector('.bar').style.width=0});
+    r.classList.add('on'); audio.src=r.dataset.src;
+    now.textContent=r.querySelector('.tt').textContent;
+    what.textContent='Now playing · '+String(cur+1).padStart(2,'0')+' / '+rows.length;
+    if('mediaSession' in navigator){
+      navigator.mediaSession.metadata=new MediaMetadata({title:now.textContent,artist:'Michael Llewellyn',album:pl.dataset.album,
+        artwork:[{src:new URL(pl.dataset.art,location.href).href,sizes:'1200x1200',type:'image/jpeg'}]});
+    }
+    if(play) audio.play().catch(()=>{});
+  }
+  btn.addEventListener('click',()=>{ if(cur<0) load(0); else if(audio.paused) audio.play(); else audio.pause(); });
+  rows.forEach((r,i)=>r.addEventListener('click',()=>{ if(i===cur){ audio.paused?audio.play():audio.pause(); } else load(i); }));
+  audio.addEventListener('play',()=>{btn.classList.add('playing');btn.setAttribute('aria-label','Pause')});
+  audio.addEventListener('pause',()=>{btn.classList.remove('playing');btn.setAttribute('aria-label','Play')});
+  audio.addEventListener('ended',()=>{ if(cur<rows.length-1) load(cur+1); });   // straight on to the next song
+  audio.addEventListener('timeupdate',()=>{
+    const r=rows[cur]; if(!r||!audio.duration) return;
+    r.querySelector('.bar').style.width=(audio.currentTime/audio.duration*100)+'%';
+    r.querySelector('.d').textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
+    if('mediaSession' in navigator && navigator.mediaSession.setPositionState) try{navigator.mediaSession.setPositionState({duration:audio.duration,position:audio.currentTime,playbackRate:1})}catch(e){}
+  });
+  // Lock-screen buttons
+  if('mediaSession' in navigator){
+    const ms=navigator.mediaSession;
+    ms.setActionHandler('play',()=>audio.play()); ms.setActionHandler('pause',()=>audio.pause());
+    ms.setActionHandler('previoustrack',()=>{ if(audio.currentTime>3) audio.currentTime=0; else load(cur-1); });
+    ms.setActionHandler('nexttrack',()=>load(cur+1));
+    try{ ms.setActionHandler('seekto',e=>{audio.currentTime=e.seekTime}); }catch(e){}
+  }
+})();
+</script>
+</body>
 </html>
