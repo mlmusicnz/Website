@@ -12,14 +12,15 @@
 
 /* ---- Colours. The four button colours show when you hover. ---- */
 :root {
-  --paper: #f1eadb;     /* the old-paper background */
+  --paper: #ece2cc;     /* the old-paper colour, under the aged paper texture */
+  --paper-texture: url("images/paper-aged3.jpg") center top / 100% auto repeat-y;
   --ink: #1b1b1b;       /* colour of the text AND the drawings */
   --accent: #f28c38;    /* the orange: used for the stamp */
   --panel-1: #f28c38;   /* Listen: orange */
   --panel-2: #c8442a;   /* Shows: red */
   --panel-3: #e9d29a;   /* Merch: cream */
   --panel-4: #4b5e3f;   /* Watch: green */
-  --grain: 0.35;        /* paper grain strength (0 = none) */
+  --grain: 0.2;         /* paper grain strength (0 = none) */
 }
 
 * { box-sizing: border-box; }
@@ -55,7 +56,7 @@ body {
   grid-template-rows: auto auto 1fr auto;
   /* Sits ON TOP of the newsletter, with solid paper behind it, so scrolling slides it away */
   position: relative; z-index: 1;
-  background: var(--paper);
+  background: var(--paper-texture), var(--paper);   /* same aged paper as the Shows page */
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);   /* soft shadow on the bottom edge as it lifts off */
 }
 .photo-halftone { grid-area: halftone; }
@@ -145,7 +146,7 @@ body {
 }
 
 /* Every other page sits in a "lift" layer too, so the newsletter is underneath it at the bottom */
-.lift { position: relative; z-index: 1; min-height: 100vh; background: var(--paper); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12); }
+.lift { position: relative; z-index: 1; min-height: 100vh; background: var(--paper-texture), var(--paper); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12); }
 
 /* ============================================================
    NEWSLETTER: white, handwritten, hidden underneath the poster.
