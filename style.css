@@ -96,7 +96,7 @@ body {
   border-left: 1px solid rgba(27, 27, 27, 0.2);
 }
 .panel:first-child { border-left: 0; }
-/* The colour layer: Listen's is always on; the others fade in when your mouse is over them */
+/* The colour layer: each button's colour fades in when your mouse floats over it */
 .panel::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: var(--panel-colour);
@@ -104,7 +104,6 @@ body {
 }
 .panel:hover::before, .panel:focus-visible::before { opacity: 0.82; }
 .panel:nth-child(1) { --panel-colour: var(--panel-1); }
-.panel:nth-child(1)::before { opacity: 0.82; }
 .panel:nth-child(2) { --panel-colour: var(--panel-2); }
 .panel:nth-child(3) { --panel-colour: var(--panel-3); }
 .panel:nth-child(4) { --panel-colour: var(--panel-4); }
