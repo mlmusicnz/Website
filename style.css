@@ -80,3 +80,44 @@ body {
 .page { max-width: 720px; margin: 0 auto; padding: 48px 16px; }
 .page a { color: var(--ink); }
 .page h1 { font-weight: 200; font-size: 3rem; }
+
+/* ============================================================
+   HAZE — a soft, sun-faded film feel laid over the whole page.
+   Three layers, all see-through, and none of them block clicks.
+   Turn any one off by deleting its block, or tweak the numbers.
+   ============================================================ */
+:root {
+  --haze-glow: 0.35;    /* warm light bleeding in (0 = none, 1 = strong) */
+  --haze-grain: 0.22;   /* film grain amount */
+  --haze-fade: 0.45;    /* darker, softer edges */
+}
+
+/* 1. Wash the colours out a touch, like old film stock */
+.panels { filter: saturate(0.82) contrast(0.92) brightness(1.03); }
+
+/* 2. Warm glow + soft vignette */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 228, 190, var(--haze-glow)), transparent 60%),
+    radial-gradient(ellipse at center, transparent 45%, rgba(40, 25, 15, var(--haze-fade)) 100%);
+  mix-blend-mode: soft-light;
+}
+
+/* 3. Film grain: a tiny noise pattern drawn by the browser */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 4; pointer-events: none;
+  opacity: var(--haze-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  animation: grain 0.8s steps(4) infinite;   /* makes the grain flicker gently, like film */
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-3%, 2%); }
+  50%  { transform: translate(2%, -3%); }
+  75%  { transform: translate(-2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+/* People who've asked their device for less motion get still grain */
+@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
