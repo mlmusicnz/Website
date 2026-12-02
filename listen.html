@@ -84,7 +84,7 @@
       cards.forEach((c, i) => {
         const d = i - pos;                            // >0 = behind, 0 = front, <0 = being pulled away
         let y, s, o = 1;
-        if (d >= 0) { y = d * 60; s = 1 - d * 0.05; }
+        if (d >= 0) { y = -d * 60; s = 1 - d * 0.05; }
         else {      // the front print lifts up and away, like flicking through a stack
           const t = Math.min(1, -d);
           y = -t * 520; s = 1 + t * 0.1; o = t < 0.45 ? 1 : 1 - (t - 0.45) / 0.15;
