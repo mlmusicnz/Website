@@ -7,6 +7,7 @@
 /* ---- Your fonts (from Drive: PP Editorial Old) ---- */
 @font-face { font-family: "PP Editorial"; src: url("fonts/PPEditorialOld-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "PP Editorial"; src: url("fonts/PPEditorialOld-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Reenie Beanie"; src: url("fonts/ReenieBeanie.woff2") format("woff2"); font-display: swap; }   /* free handwritten font (Google Fonts, open licence) */
 @font-face { font-family: "PP Editorial"; src: url("fonts/PPEditorialOld-Ultralight.woff2") format("woff2"); font-weight: 200; font-style: normal; font-display: swap; }
 
 /* ---- Colours. The four button colours show when you hover. ---- */
@@ -41,8 +42,9 @@ body {
    Two photos on top; name on the left and buttons on the right underneath.
    ============================================================ */
 .sheet {
-  max-width: 1080px; min-height: 100vh; margin: 0 auto;
-  padding: 120px 16px 40px;
+  min-height: 100vh;
+  /* full width (so it covers the newsletter), with the content kept to about 1050px in the middle */
+  padding: 120px max(16px, calc((100% - 1048px) / 2)) 40px;
   display: grid; gap: 20px 40px;
   grid-template-columns: 1fr 1fr;
   grid-template-areas:
@@ -51,6 +53,10 @@ body {
     ".        stamp"
     "fl       fr";
   grid-template-rows: auto auto 1fr auto;
+  /* Sits ON TOP of the newsletter, with solid paper behind it, so scrolling slides it away */
+  position: relative; z-index: 1;
+  background: var(--paper);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);   /* soft shadow on the bottom edge as it lifts off */
 }
 .photo-halftone { grid-area: halftone; }
 .photo-video    { grid-area: video; }
@@ -139,6 +145,38 @@ body {
   .label { font-size: 0.95rem; }
 }
 
+/* ============================================================
+   NEWSLETTER: white, handwritten, hidden underneath the poster.
+   "sticky, bottom 0" pins it to the bottom of the screen, behind
+   the poster, so the poster scrolls up off it like a lifted page.
+   ============================================================ */
+.newsletter {
+  position: sticky; bottom: 0; z-index: 0;
+  min-height: 100vh; min-height: 100svh;
+  background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px 16px; text-align: center;
+}
+.hand { font-family: "Reenie Beanie", "Bradley Hand", cursive; font-weight: 400; }
+.hand-name { width: min(520px, 80vw); height: auto; margin-bottom: 28px; }
+.newsletter h2 { font-size: clamp(3.4rem, 8vw, 6rem); line-height: 0.9; margin: 0; }
+.newsletter .small { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; margin: 10px 0 34px; }
+.signup { width: min(460px, 100%); text-align: left; }
+.signup label { display: block; margin-bottom: 6px; }
+.signup-row { display: flex; border-bottom: 2px solid var(--ink); }
+.signup input {
+  flex: 1; min-width: 0; border: 0; background: transparent; padding: 10px 0;
+  font-family: "PP Editorial", Georgia, serif; font-style: italic; font-size: 1.3rem; color: var(--ink);
+}
+.signup input:focus { outline: none; }
+.signup-row:focus-within { border-color: var(--accent); }
+.signup button {
+  border: 0; background: transparent; cursor: pointer; padding: 4px 0 0 12px;
+  font-size: 1.9rem; color: var(--ink); white-space: nowrap;
+}
+.signup button:hover { color: var(--accent); }
+.newsletter-foot { margin-top: 22px; opacity: 0.6; }
+
 /* ---- Inside pages (Shows, Merch) for now ---- */
 .page { max-width: 720px; margin: 0 auto; padding: 48px 16px; }
 .page a { color: var(--ink); }
@@ -148,8 +186,8 @@ body {
    PAPER GRAIN — a fine speckle over the whole page, like
    printed paper. Doesn't block clicks. Change --grain above.
    ============================================================ */
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 10; pointer-events: none;
+.sheet::after {
+  content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
   opacity: var(--grain); mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

@@ -42,9 +42,9 @@
           <span class="symbol" style="--img: url(images/symbol-in-ways.png)" role="img" aria-label="In Ways symbol"></span>
           <span class="label">Merch</span>
         </a>
-        <a class="panel" href="#">  <!-- TODO: Substack link -->
+        <a class="panel" href="#">  <!-- TODO: YouTube / videos link -->
           <span class="symbol" style="--img: url(images/symbol-im-gorgeous.png)" role="img" aria-label="I'm Gorgeous symbol"></span>
-          <span class="label">Newsletter</span>
+          <span class="label">Watch</span>
         </a>
       </nav>
 
@@ -56,6 +56,26 @@
       <p class="foot-right tiny">MMXXVII</p>
 
     </main>
+
+    <!-- THE NEWSLETTER. It sits underneath the poster above.
+         When you scroll down, the poster slides up and away and this is revealed. -->
+    <section class="newsletter" id="newsletter">
+      <img class="hand-name" src="images/name-handwritten.png" alt="Michael Llewellyn, handwritten">
+      <h2 class="hand">newsletter.</h2>
+      <p class="hand small">early drops, photos, ramblings &amp; dreams.</p>
+
+      <!-- The sign-up box. People type their email and press the button; it goes straight to Substack.
+           TODO: swap YOURNAME for your Substack address (e.g. michaelllewellyn.substack.com). -->
+      <form class="signup" action="https://YOURNAME.substack.com/api/v1/free?nojs=true" method="post">
+        <label class="tiny" for="email">Your email</label>
+        <div class="signup-row">
+          <input id="email" type="email" name="email" placeholder="you@email.com" required>
+          <button class="hand" type="submit">sign me up</button>
+        </div>
+      </form>
+
+      <p class="tiny newsletter-foot">On Substack. Unsubscribe any time.</p>
+    </section>
 
   </body>
 </html>
