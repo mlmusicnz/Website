@@ -208,20 +208,14 @@ body {
 .card-meta { width: 100%; display: flex; justify-content: space-between; opacity: .7; }
 
 /* The stack: a tall scroll area with the cards pinned in the middle of the screen */
-.stack-scroll { height: 300vh; }
+.stack-scroll { height: 420vh; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; }
 .deck { position: relative; width: min(400px, 76vw); height: min(560px, 110vw); margin-top: 120px; }
 .deck .card {
   position: absolute; left: 0; top: 0;
-  --d: 0;                                   /* 0 = at the front, 1/2 = behind, negative = already flipped past */
-  transform: translateY(calc(var(--d) * -60px)) scale(calc(1 - var(--d) * 0.05));
   transform-origin: top center;
-  z-index: calc(10 - var(--d));
-  transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .5s, filter .5s;
-  filter: brightness(calc(1 - var(--d) * 0.04));
+  will-change: transform, opacity;      /* the movement itself is done in listen.html's script */
 }
-.deck .card:not(.front) { pointer-events: none; }
-.deck .card[style*="--d: -"] { transform: translateY(-120vh) rotate(-4deg); opacity: 0; }
 .deck .card.front:hover { box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 20px 40px rgba(60,45,20,.2); }
 
 /* The little index on the left, like the archive's timeline */

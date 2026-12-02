@@ -19,14 +19,14 @@
     <div class="stack-scroll">
       <div class="stage">
         <ol class="rec-index tiny">
-        <li><button data-go="0"><span>01</span> Oh My Darling</button></li>
+        <li><button data-go="0"><span>01</span> Strange Horses</button></li>
         <li><button data-go="1"><span>02</span> I'm Gorgeous</button></li>
-        <li><button data-go="2"><span>03</span> Strange Horses</button></li>
+        <li><button data-go="2"><span>03</span> Oh My Darling</button></li>
         </ol>
         <div class="deck">
-        <a class="card" href="listen-oh-my-darling.html" data-i="0">
-          <span class="card-title hand">OH MY DARLING</span>
-          <img src="images/records/oh-my-darling.jpg" alt="Oh My Darling cover">
+        <a class="card" href="listen-strange-horses.html" data-i="0">
+          <span class="card-title hand">STRANGE HORSES</span>
+          <img src="images/records/strange-horses-placeholder.jpg" alt="Strange Horses cover">
           <span class="card-meta tiny"><span>Michael Llewellyn</span><span>01 / 03</span></span>
         </a>
         <a class="card" href="listen-im-gorgeous.html" data-i="1">
@@ -34,9 +34,9 @@
           <img src="images/records/im-gorgeous.jpg" alt="I'm Gorgeous cover">
           <span class="card-meta tiny"><span>Michael Llewellyn</span><span>02 / 03</span></span>
         </a>
-        <a class="card" href="listen-strange-horses.html" data-i="2">
-          <span class="card-title hand">STRANGE HORSES</span>
-          <img src="images/records/strange-horses-placeholder.jpg" alt="Strange Horses cover">
+        <a class="card" href="listen-oh-my-darling.html" data-i="2">
+          <span class="card-title hand">OH MY DARLING</span>
+          <img src="images/records/oh-my-darling.jpg" alt="Oh My Darling cover">
           <span class="card-meta tiny"><span>Michael Llewellyn</span><span>03 / 03</span></span>
         </a>
         </div>
@@ -67,23 +67,44 @@
 
 
   <script>
-    // Works out which record is at the front from how far you've scrolled.
+    // The stack moves with your scroll, smoothly, like flicking back through prints.
+    // "pos" follows the scroll with a little lag, so it eases into place.
     const cards = [...document.querySelectorAll('.card')];
     const dots  = [...document.querySelectorAll('.rec-index button')];
     const area  = document.querySelector('.stack-scroll');
-    function update() {
+    const last  = cards.length - 1;
+    let pos = 0;
+    function target() {
       const into = window.scrollY - area.offsetTop;
-      const step = (area.offsetHeight - innerHeight) / cards.length;
-      const now  = Math.max(0, Math.min(cards.length - 1, Math.floor(into / step)));
-      cards.forEach((c, i) => c.style.setProperty('--d', i - now));
-      cards.forEach((c, i) => c.classList.toggle('front', i === now));
-      dots.forEach((d, i) => d.classList.toggle('on', i === now));
+      const range = area.offsetHeight - innerHeight;
+      return Math.max(0, Math.min(last, (into / range) * (last + 0.35)));
     }
-    dots.forEach((d, i) => d.addEventListener('click', () => {
-      const step = (area.offsetHeight - innerHeight) / cards.length;
-      window.scrollTo({ top: area.offsetTop + step * i + 2, behavior: 'smooth' });
+    function draw() {
+      pos += (target() - pos) * 0.12;                 // ease towards where the scroll is
+      const front = Math.min(last, Math.round(pos));
+      cards.forEach((c, i) => {
+        const d = i - pos;                            // >0 = behind, 0 = front, <0 = being pulled away
+        let y, s, o = 1;
+        if (d >= 0) { y = -d * 60; s = 1 - d * 0.05; }
+        else {      // the front print lifts towards you and drops away
+          const t = Math.min(1, -d);
+          y = t * t * 700; s = 1 + t * 0.1; o = t < 0.55 ? 1 : 1 - (t - 0.55) / 0.12;
+        }
+        c.style.transform = `translateY(${y}px) scale(${s})`;
+        c.style.opacity = Math.max(0, o);
+        c.style.zIndex = 100 - Math.round(d * 10);
+        c.style.filter = `brightness(${1 - Math.max(0, d) * 0.04})`;
+        c.classList.toggle('front', i === front);
+        c.style.pointerEvents = i === front ? 'auto' : 'none';
+      });
+      dots.forEach((dt, i) => dt.classList.toggle('on', i === front));
+      requestAnimationFrame(draw);
+    }
+    dots.forEach((dt, i) => dt.addEventListener('click', () => {
+      const range = area.offsetHeight - innerHeight;
+      window.scrollTo({ top: area.offsetTop + (i / (last + 0.35)) * range + 2, behavior: 'smooth' });
     }));
-    addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+    requestAnimationFrame(draw);
   </script>
   </body>
 </html>
