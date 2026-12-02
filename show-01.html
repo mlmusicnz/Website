@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whangārei · Shows · Michael Llewellyn</title><link rel="stylesheet" href="style.css"><style>
+      /* ---- SHOWS PAGE (mock-up) ---- */
+      .tour { min-height: 100vh; padding: 28px max(16px, calc((100% - 1048px) / 2)) 48px; position: relative; }
+      .tour::after { content:""; position:absolute; inset:0; pointer-events:none; opacity: var(--grain); mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+      .top { display:flex; justify-content:space-between; align-items:baseline; }
+      .home { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700; letter-spacing:-.05em; font-size:1.5rem; color:var(--ink); text-decoration:none; }
+      .menu a { color:var(--ink); text-decoration:none; margin-left:18px; }
+      .menu a.on { border-bottom:1.5px solid var(--ink); }
+      .boxed { text-align:center; margin:64px 0 22px; }
+      .boxed span { border:1px solid var(--ink); padding:3px 10px; }
+
+      
+.frame{position:relative;aspect-ratio:16/9;background:#1d1f1a;overflow:hidden;mix-blend-mode:multiply}
+.frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 40% 45%,#55584d 0%,#2a2c25 55%,#141510 100%);filter:grayscale(1)}
+.frame b{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border:1.5px solid #f6f2e9;border-radius:50%}
+.frame b::after{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #f6f2e9;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.frame em{position:absolute;left:12px;bottom:10px;color:#f6f2e9;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-style:normal;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.screen{width:100%;margin:0 auto}.screen .frame{aspect-ratio:16/9}
+.cap{display:flex;justify-content:space-between;margin-top:10px}
+.dates{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);isolation:isolate}
+.show{position:relative;display:grid;grid-template-columns:56px 1fr 80px 120px;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid rgba(27,27,27,.3);color:var(--ink);text-decoration:none}
+.show::before{content:"";position:absolute;inset:0 -12px;z-index:-1;background:var(--panel-4);opacity:0;transition:opacity .35s}
+.show:hover::before,.show.on::before{opacity:.82}.show.on{color:#f6f2e9}
+.t{font-style:italic;font-size:1.35rem}.play{text-align:right;font-style:italic}
+@media(max-width:700px){.show{grid-template-columns:34px 1fr auto}.dur{display:none}}body,.tour{background:url(images/paper-aged3.jpg) center top/100% auto repeat-y, #f6f2e9} .tour::after{opacity:.2}
+.head{display:grid;grid-template-columns:1fr auto;align-items:end;margin:56px 0 18px;gap:16px}
+.head h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.05em;line-height:.9;font-size:clamp(2.6rem,6vw,4.6rem);margin:0}
+.head .stamp{transform:rotate(-3deg)} .foot{display:flex;justify-content:space-between;margin-top:56px}
+
+.frame{display:block;width:100%;border:0;padding:0;cursor:pointer;background-size:cover;background-position:center;mix-blend-mode:normal}
+.frame::before{background:rgba(20,21,16,.28);filter:none;transition:background .35s}
+.frame:hover::before{background:rgba(20,21,16,.08)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+</style><style>
+.back{display:inline-block;margin:40px 0 0;color:var(--ink)}
+.eyebrow{margin:0 0 6px}
+.when{font-style:italic;font-size:1.6rem;margin:0}
+h1.town{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.05em;line-height:.9;font-size:clamp(2.8rem,6.5vw,5rem);margin:6px 0 4px}
+.venue{margin:0 0 26px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:0 0 26px;padding:14px 0;border-top:1.5px solid var(--ink);border-bottom:1px solid rgba(27,27,27,.3)}
+.facts dt{opacity:.6}.facts dd{margin:2px 0 0;font-size:1rem;font-family:inherit;text-transform:none;letter-spacing:0}
+.tickets{isolation:isolate}
+.tier{position:relative;display:grid;grid-template-columns:1fr auto 70px 46px;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid rgba(27,27,27,.3);color:var(--ink);text-decoration:none}
+.tier:first-child{border-top:1.5px solid var(--ink)}
+.tier::before{content:"";position:absolute;inset:0 -10px;z-index:-1;background:var(--panel-2);opacity:0;transition:opacity .35s}
+.tier:hover::before,.tier.hov::before{opacity:.82}
+.tier .name{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:1.15rem}
+.tier .price{font-style:italic;font-size:1.35rem;text-align:right}.tier .go{text-align:right;font-style:italic}
+.note{margin-top:12px}
+.photo{overflow:hidden}.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.foot{display:flex;justify-content:space-between;margin-top:56px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:28px;align-items:start}
+.photo{aspect-ratio:3/4}
+@media(max-width:700px){.split{grid-template-columns:1fr;gap:24px}}</style></head><body><main class="tour lift"><div class="top"><a class="home" href="index.html">michael llewellyn.</a>
+<nav class="menu tiny"><a href="listen.html">Listen</a><a class="on" href="tour.html">Shows</a><a href="merch.html">Merch</a><a href="watch.html">Watch</a></nav></div><a class="back tiny" href="tour.html">← All dates</a><div class="split"><div class="photo"><img src="images/show-portrait.jpg" alt="Michael Llewellyn"></div><div><p class="tiny eyebrow">Show 01 · March tour</p><p class="when">Wed 3 March</p>
+<h1 class="town">Whangārei.</h1><p class="tiny venue">Woolshed</p><dl class="facts tiny">
+ <div><dt>Doors</dt><dd>7pm</dd></div><div><dt>Music</dt><dd>7.30pm</dd></div>
+ <div><dt>Support</dt><dd>TBC</dd></div><div><dt>Notes</dt><dd>TBC</dd></div></dl><div class="tickets">
+ <a class="tier" href="#">  <!-- TODO: Stripe link --><span class="name">Unwaged</span><span class="tiny"></span><span class="price">$20</span><span class="tiny go">buy</span></a>
+ <a class="tier" href="#">  <!-- TODO: Stripe link --><span class="name">Waged</span><span class="tiny"></span><span class="price">$30</span><span class="tiny go">buy</span></a>
+ <a class="tier" href="#">  <!-- TODO: Stripe link --><span class="name">Art enthusiast</span><span class="tiny">+ free mixtape</span><span class="price">$40</span><span class="tiny go">buy</span></a>
+ <p class="tiny note">Under 16s free · all ages · 100 tickets</p>
+</div></div></div><div class="foot tiny"><span>Photo: placeholder</span><span>MMXXVII</span></div></main>
+
+    <!-- THE NEWSLETTER. It sits underneath the poster above.
+         When you scroll down, the poster slides up and away and this is revealed. -->
+    <section class="newsletter" id="newsletter">
+      <img class="hand-name" src="images/name-handwritten.png" alt="Michael Llewellyn, handwritten">
+      <h2 class="hand">newsletter.</h2>
+      <p class="hand small">early drops, photos, ramblings &amp; dreams.</p>
+
+      <!-- The sign-up box. People type their email and press the button; it goes straight to Substack.
+           TODO: swap YOURNAME for your Substack address (e.g. michaelllewellyn.substack.com). -->
+      <form class="signup" action="https://YOURNAME.substack.com/api/v1/free?nojs=true" method="post">
+        <label class="tiny" for="email">Your email</label>
+        <div class="signup-row">
+          <input id="email" type="email" name="email" placeholder="you@email.com" required>
+          <button class="hand" type="submit">sign me up</button>
+        </div>
+      </form>
+
+      <p class="tiny newsletter-foot">On Substack. Unsubscribe any time.</p>
+    </section>
+
+  </body></html>
