@@ -116,15 +116,8 @@
       <img class="hand-name" src="images/name-handwritten.png" alt="Michael Llewellyn, handwritten">
       <h2 class="hand">newsletter<span class="dot">.</span></h2>
       <p class="hand small">early drops, photos, ramblings &amp; dreams.</p>
-
-      <!-- The sign-up box. People type their email and press the button; it goes straight to Substack. -->
-      <form class="signup" action="https://michaelllewellyn.substack.com/api/v1/free?nojs=true" method="post">
-        <label class="tiny" for="email">Your email</label>
-        <div class="signup-row">
-          <input id="email" type="email" name="email" placeholder="you@email.com" required>
-          <button class="hand" type="submit">sign me up</button>
-        </div>
-      </form>
+      <!-- Sign-up is one tap: it opens Michael's Substack subscribe page. -->
+      <a class="signup-link hand" href="https://michaelllewellyn.substack.com/subscribe" target="_blank" rel="noopener">sign me up</a>
 
       <p class="tiny newsletter-foot">On Substack. Unsubscribe any time.</p>
     </section>
@@ -161,15 +154,21 @@
     r.querySelector('.d').textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
     if('mediaSession' in navigator && navigator.mediaSession.setPositionState) try{navigator.mediaSession.setPositionState({duration:audio.duration,position:audio.currentTime,playbackRate:1})}catch(e){}
   });
-  // Lock-screen buttons
-  if('mediaSession' in navigator){
+  // Lock-screen buttons: next / previous song (not 10-second skips).
+  // iPhones can reset these when a song loads, so they're set again every time playback starts.
+  function lockScreen(){
+    if(!('mediaSession' in navigator)) return;
     const ms=navigator.mediaSession;
-    ms.setActionHandler('play',()=>audio.play()); ms.setActionHandler('pause',()=>audio.pause());
-    ms.setActionHandler('previoustrack',()=>{ if(audio.currentTime>3) audio.currentTime=0; else load(cur-1); });
-    ms.setActionHandler('nexttrack',()=>load(cur+1));
-    try{ ms.setActionHandler('seekto',e=>{audio.currentTime=e.seekTime}); }catch(e){}
-    try{ ms.setActionHandler('seekbackward',null); ms.setActionHandler('seekforward',null); }catch(e){}
+    const set=(a,f)=>{ try{ ms.setActionHandler(a,f); }catch(e){} };
+    set('seekbackward',null); set('seekforward',null);
+    set('play',()=>audio.play()); set('pause',()=>audio.pause());
+    set('previoustrack',()=>{ if(audio.currentTime>3) audio.currentTime=0; else load(cur-1); });
+    set('nexttrack',()=>load(cur+1));
+    set('seekto',e=>{ audio.currentTime=e.seekTime; });
   }
+  lockScreen();
+  audio.addEventListener('play',lockScreen);
+  audio.addEventListener('loadedmetadata',lockScreen);
 })();
 </script>
 </body>

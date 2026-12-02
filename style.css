@@ -295,3 +295,11 @@ a.buy-row:hover::before, .plat:hover::before { opacity: .82; }
 
 /* The full stop after the name and every title is the orange. */
 .dot { color: var(--panel-1); }
+
+/* Newsletter: one tap to the Substack subscribe page */
+.signup-link {
+  display: inline-block; font-size: clamp(2.4rem, 5vw, 3.2rem); line-height: 1;
+  color: var(--ink); text-decoration: none; padding: 0 6px 4px;
+  border-bottom: 2px solid var(--ink); transition: color .2s, border-color .2s;
+}
+.signup-link:hover, .signup-link:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
