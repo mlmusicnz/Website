@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oh My Darling · Michael Llewellyn</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+  <main class="lift record-page" id="top">
+    <div class="top">
+      <a class="home" href="index.html">michael llewellyn.</a>
+      <nav class="menu tiny"><a class="on" href="listen.html">Listen</a><a href="tour.html">Shows</a><a href="merch.html">Merch</a><a href="#">Watch</a></nav>
+    </div>
+
+    <a class="back tiny" href="listen.html">← All records</a>
+
+    <!-- Laid out like a page in an old book: the art sits left, its title in small italics beside it -->
+    <article class="record">
+      <div class="plate">
+        <div class="card print">
+          <span class="card-title hand">OH MY DARLING</span>
+          <img src="images/records/oh-my-darling.jpg" alt="Oh My Darling cover">
+          <span class="card-meta tiny"><span>Michael Llewellyn</span><span>01 / 03</span></span>
+        </div>
+        <div class="plate-side">
+          <p class="quote-title">&ldquo;Oh My Darling&rdquo;</p>
+          <div class="buy">
+          <a class="buy-row" href="#">  <!-- TODO: Stripe link, $5 download -->
+            <span class="what">Download</span><span class="price">$5</span><span class="go">buy</span>
+          </a>
+          <a class="buy-row" href="#">  <!-- TODO: Stripe link, vinyl (more design coming) -->
+            <span class="what">Vinyl LP</span><span class="price">$50</span><span class="go">buy</span>
+          </a>
+          </div>
+          <div class="plats">
+            <a class="plat" href="#" title="Bandcamp">  <!-- TODO: Bandcamp link -->
+              <span class="plat-icon" style="--img:url(images/icons/bandcamp.svg)" aria-hidden="true"></span><span class="plat-name">Bandcamp</span>
+            </a>
+            <a class="plat" href="#" title="Spotify">  <!-- TODO: Spotify link -->
+              <span class="plat-icon" style="--img:url(images/icons/spotify.svg)" aria-hidden="true"></span><span class="plat-name">Spotify</span>
+            </a>
+            <a class="plat" href="#" title="Apple Music">  <!-- TODO: Apple Music link -->
+              <span class="plat-icon" style="--img:url(images/icons/applemusic.svg)" aria-hidden="true"></span><span class="plat-name">Apple Music</span>
+            </a>
+            <a class="plat" href="#" title="YouTube">  <!-- TODO: YouTube link -->
+              <span class="plat-icon" style="--img:url(images/icons/youtube.svg)" aria-hidden="true"></span><span class="plat-name">YouTube</span>
+            </a>
+            <a class="plat" href="#" title="Tidal">  <!-- TODO: Tidal link -->
+              <span class="plat-icon" style="--img:url(images/icons/tidal.svg)" aria-hidden="true"></span><span class="plat-name">Tidal</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- THE STORY. Your words go here: swap each placeholder paragraph for your own. -->
+      <div class="story">
+        <p class="story-placeholder">Your story starts here. A few short paragraphs that walk people into the record: where it came from, who was in the room, what it was about.</p>
+        <p class="story-placeholder">Keep going. Photos can sit in between paragraphs, like the one below.</p>
+        <figure class="story-photo">
+          <div class="story-photo-img" style="background-image:url(images/records/oh-my-darling.jpg)"></div>
+          <figcaption>&ldquo;Caption here&rdquo;</figcaption>
+        </figure>
+        <p class="story-placeholder">And end it here, leading them back up to buy or listen.</p>
+        <p class="tiny story-end"><a href="#top">↑ Buy &amp; listen</a></p>
+      </div>
+    </article>
+  </main>
+
+    <!-- THE NEWSLETTER. It sits underneath the poster above.
+         When you scroll down, the poster slides up and away and this is revealed. -->
+    <section class="newsletter" id="newsletter">
+      <img class="hand-name" src="images/name-handwritten.png" alt="Michael Llewellyn, handwritten">
+      <h2 class="hand">newsletter.</h2>
+      <p class="hand small">early drops, photos, ramblings &amp; dreams.</p>
+
+      <!-- The sign-up box. People type their email and press the button; it goes straight to Substack.
+           TODO: swap YOURNAME for your Substack address (e.g. michaelllewellyn.substack.com). -->
+      <form class="signup" action="https://YOURNAME.substack.com/api/v1/free?nojs=true" method="post">
+        <label class="tiny" for="email">Your email</label>
+        <div class="signup-row">
+          <input id="email" type="email" name="email" placeholder="you@email.com" required>
+          <button class="hand" type="submit">sign me up</button>
+        </div>
+      </form>
+
+      <p class="tiny newsletter-foot">On Substack. Unsubscribe any time.</p>
+    </section>
+
+  </body>
+</html>

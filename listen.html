@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Listen · Michael Llewellyn</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+  <!-- LISTEN: the three records as a stack of prints.
+       Scrolling flips through them (like the Big Thief archive); click the front one to open it. -->
+  <main class="lift listen">
+    <div class="top">
+      <a class="home" href="index.html">michael llewellyn.</a>
+      <nav class="menu tiny"><a class="on" href="listen.html">Listen</a><a href="tour.html">Shows</a><a href="merch.html">Merch</a><a href="#">Watch</a></nav>
+    </div>
+
+    <div class="stack-scroll">
+      <div class="stage">
+        <ol class="rec-index tiny">
+        <li><button data-go="0"><span>01</span> Oh My Darling</button></li>
+        <li><button data-go="1"><span>02</span> I'm Gorgeous</button></li>
+        <li><button data-go="2"><span>03</span> Strange Horses</button></li>
+        </ol>
+        <div class="deck">
+        <a class="card" href="listen-oh-my-darling.html" data-i="0">
+          <span class="card-title hand">OH MY DARLING</span>
+          <img src="images/records/oh-my-darling.jpg" alt="Oh My Darling cover">
+          <span class="card-meta tiny"><span>Michael Llewellyn</span><span>01 / 03</span></span>
+        </a>
+        <a class="card" href="listen-im-gorgeous.html" data-i="1">
+          <span class="card-title hand">I'M GORGEOUS</span>
+          <img src="images/records/im-gorgeous.jpg" alt="I'm Gorgeous cover">
+          <span class="card-meta tiny"><span>Michael Llewellyn</span><span>02 / 03</span></span>
+        </a>
+        <a class="card" href="listen-strange-horses.html" data-i="2">
+          <span class="card-title hand">STRANGE HORSES</span>
+          <img src="images/records/strange-horses-placeholder.jpg" alt="Strange Horses cover">
+          <span class="card-meta tiny"><span>Michael Llewellyn</span><span>03 / 03</span></span>
+        </a>
+        </div>
+        <p class="hint tiny">Scroll to flip through · click to open</p>
+      </div>
+    </div>
+  </main>
+
+    <!-- THE NEWSLETTER. It sits underneath the poster above.
+         When you scroll down, the poster slides up and away and this is revealed. -->
+    <section class="newsletter" id="newsletter">
+      <img class="hand-name" src="images/name-handwritten.png" alt="Michael Llewellyn, handwritten">
+      <h2 class="hand">newsletter.</h2>
+      <p class="hand small">early drops, photos, ramblings &amp; dreams.</p>
+
+      <!-- The sign-up box. People type their email and press the button; it goes straight to Substack.
+           TODO: swap YOURNAME for your Substack address (e.g. michaelllewellyn.substack.com). -->
+      <form class="signup" action="https://YOURNAME.substack.com/api/v1/free?nojs=true" method="post">
+        <label class="tiny" for="email">Your email</label>
+        <div class="signup-row">
+          <input id="email" type="email" name="email" placeholder="you@email.com" required>
+          <button class="hand" type="submit">sign me up</button>
+        </div>
+      </form>
+
+      <p class="tiny newsletter-foot">On Substack. Unsubscribe any time.</p>
+    </section>
+
+
+  <script>
+    // Works out which record is at the front from how far you've scrolled.
+    const cards = [...document.querySelectorAll('.card')];
+    const dots  = [...document.querySelectorAll('.rec-index button')];
+    const area  = document.querySelector('.stack-scroll');
+    function update() {
+      const into = window.scrollY - area.offsetTop;
+      const step = (area.offsetHeight - innerHeight) / cards.length;
+      const now  = Math.max(0, Math.min(cards.length - 1, Math.floor(into / step)));
+      cards.forEach((c, i) => c.style.setProperty('--d', i - now));
+      cards.forEach((c, i) => c.classList.toggle('front', i === now));
+      dots.forEach((d, i) => d.classList.toggle('on', i === now));
+    }
+    dots.forEach((d, i) => d.addEventListener('click', () => {
+      const step = (area.offsetHeight - innerHeight) / cards.length;
+      window.scrollTo({ top: area.offsetTop + step * i + 2, behavior: 'smooth' });
+    }));
+    addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+  </script>
+  </body>
+</html>
