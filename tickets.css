@@ -1,0 +1,15 @@
+/* TICKETS: the "how many?" row that opens under the ticket types on each show page. */
+.tier.chosen::before{opacity:.82}
+.pick{display:none;grid-template-columns:auto auto 1fr;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid rgba(27,27,27,.3)}
+.pick.open{display:grid}
+.pick .q{display:flex;align-items:center;gap:10px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.pick .q b{min-width:1.2em;text-align:center}
+.pick .q button{background:none;border:1px solid var(--ink);width:28px;height:28px;cursor:pointer;font-size:.95rem;color:var(--ink)}
+.pick .btn{margin:0;text-align:center}
+.pick .err{grid-column:1/-1;color:#b3261e;margin:0;min-height:0}
+.pick .err:empty{display:none}
+.tickets.sold .tier{opacity:.4;cursor:default}.tickets.sold .tier::before{display:none}
+.thanks{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:1.2rem;margin:0 0 16px}
+@media(max-width:560px){.pick{grid-template-columns:auto 1fr}.pick .btn{grid-column:1/-1}}
+.pick .btn{display:block;background:var(--ink);color:#fcfaf6;text-decoration:none;padding:13px 18px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:background .3s}
+.pick .btn:hover{background:var(--panel-2);color:#fcfaf6}
