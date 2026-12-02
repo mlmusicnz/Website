@@ -1,0 +1,17 @@
+/* The record player on each record page (listen-*.html) */
+.player{margin:22px 0 26px}
+.pl-head{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;padding:0 0 12px}
+.pl-btn{width:46px;height:46px;border-radius:50%;border:0;background:var(--panel-1);display:flex;gap:5px;align-items:center;justify-content:center;cursor:pointer}
+.pl-btn .tri{width:0;height:0;border-left:15px solid var(--ink);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.pl-btn.playing .tri{width:14px;height:16px;border:0;margin:0;background:linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 9px,var(--ink) 9px)}
+.pl-now{font-style:italic;font-size:1.35rem;margin:0;line-height:1.1}
+.tracks{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);isolation:isolate}
+.trk{position:relative;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(27,27,27,.22);cursor:pointer}
+.trk::before{content:"";position:absolute;inset:0 -10px;z-index:-1;background:var(--panel-1);opacity:0;transition:opacity .3s}
+.trk:hover::before{opacity:.35}.trk.on::before{opacity:.82}
+.trk .n,.trk .d{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.68rem;letter-spacing:.06em}
+.trk .tt{font-style:italic;font-size:1.05rem}
+.trk .bar{position:absolute;left:-10px;bottom:-1px;height:2px;background:var(--ink);width:0}
+.trk.locked{cursor:default;opacity:.38}
+.trk.locked:hover::before{opacity:0}
+.pl-note{margin:10px 0 0;opacity:.7}

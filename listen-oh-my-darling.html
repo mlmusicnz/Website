@@ -5,21 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Oh My Darling · Michael Llewellyn</title>
     <link rel="stylesheet" href="style.css">
-  <style>
-.player{margin:22px 0 26px}
-.pl-head{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;padding:0 0 12px}
-.pl-btn{width:46px;height:46px;border-radius:50%;border:0;background:var(--panel-1);display:flex;gap:5px;align-items:center;justify-content:center;cursor:pointer}
-.pl-btn .tri{width:0;height:0;border-left:15px solid var(--ink);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
-.pl-btn.playing .tri{width:14px;height:16px;border:0;margin:0;background:linear-gradient(90deg,var(--ink) 0 5px,transparent 5px 9px,var(--ink) 9px)}
-.pl-now{font-style:italic;font-size:1.35rem;margin:0;line-height:1.1}
-.tracks{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink);isolation:isolate}
-.trk{position:relative;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(27,27,27,.22);cursor:pointer}
-.trk::before{content:"";position:absolute;inset:0 -10px;z-index:-1;background:var(--panel-1);opacity:0;transition:opacity .3s}
-.trk:hover::before{opacity:.35}.trk.on::before{opacity:.82}
-.trk .n,.trk .d{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.68rem;letter-spacing:.06em}
-.trk .tt{font-style:italic;font-size:1.05rem}
-.trk .bar{position:absolute;left:-10px;bottom:-1px;height:2px;background:var(--ink);width:0}
-</style></head>
+  <link rel="stylesheet" href="player.css"></head>
   <body>
 
   <main class="lift record-page" id="top">
@@ -122,54 +108,6 @@
       <p class="tiny newsletter-foot">On Substack. Unsubscribe any time.</p>
     </section>
 
-  <script>
-// THE PLAYER. One audio element plays the whole record in order.
-// It keeps going with the phone locked, and shows the song + cover on the lock screen.
-(function(){
-  const pl=document.getElementById('player'); if(!pl) return;
-  const audio=document.getElementById('plAudio'), btn=document.getElementById('plBtn');
-  const now=document.getElementById('plNow'), what=document.getElementById('plWhat'), len=document.getElementById('plLen');
-  const rows=[...pl.querySelectorAll('.trk')]; let cur=-1;
-  const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'';
-  function load(i,play=true){
-    cur=(i+rows.length)%rows.length; const r=rows[cur];
-    rows.forEach(x=>{x.classList.remove('on');x.querySelector('.bar').style.width=0});
-    r.classList.add('on'); audio.src=r.dataset.src;
-    now.textContent=r.querySelector('.tt').textContent;
-    what.textContent='Now playing · '+String(cur+1).padStart(2,'0')+' / '+rows.length;
-    if('mediaSession' in navigator){
-      navigator.mediaSession.metadata=new MediaMetadata({title:now.textContent,artist:'Michael Llewellyn',album:pl.dataset.album,
-        artwork:[{src:new URL(pl.dataset.art,location.href).href,sizes:'1200x1200',type:'image/jpeg'}]});
-    }
-    if(play) audio.play().catch(()=>{});
-  }
-  btn.addEventListener('click',()=>{ if(cur<0) load(0); else if(audio.paused) audio.play(); else audio.pause(); });
-  rows.forEach((r,i)=>r.addEventListener('click',()=>{ if(i===cur){ audio.paused?audio.play():audio.pause(); } else load(i); }));
-  audio.addEventListener('play',()=>{btn.classList.add('playing');btn.setAttribute('aria-label','Pause')});
-  audio.addEventListener('pause',()=>{btn.classList.remove('playing');btn.setAttribute('aria-label','Play')});
-  audio.addEventListener('ended',()=>{ if(cur<rows.length-1) load(cur+1); });   // straight on to the next song
-  audio.addEventListener('timeupdate',()=>{
-    const r=rows[cur]; if(!r||!audio.duration) return;
-    r.querySelector('.bar').style.width=(audio.currentTime/audio.duration*100)+'%';
-    r.querySelector('.d').textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
-    if('mediaSession' in navigator && navigator.mediaSession.setPositionState) try{navigator.mediaSession.setPositionState({duration:audio.duration,position:audio.currentTime,playbackRate:1})}catch(e){}
-  });
-  // Lock-screen buttons: next / previous song (not 10-second skips).
-  // iPhones can reset these when a song loads, so they're set again every time playback starts.
-  function lockScreen(){
-    if(!('mediaSession' in navigator)) return;
-    const ms=navigator.mediaSession;
-    const set=(a,f)=>{ try{ ms.setActionHandler(a,f); }catch(e){} };
-    set('seekbackward',null); set('seekforward',null);
-    set('play',()=>audio.play()); set('pause',()=>audio.pause());
-    set('previoustrack',()=>{ if(audio.currentTime>3) audio.currentTime=0; else load(cur-1); });
-    set('nexttrack',()=>load(cur+1));
-    set('seekto',e=>{ audio.currentTime=e.seekTime; });
-  }
-  lockScreen();
-  audio.addEventListener('play',lockScreen);
-  audio.addEventListener('loadedmetadata',lockScreen);
-})();
-</script>
+  <script src="player.js"></script>
 </body>
 </html>
