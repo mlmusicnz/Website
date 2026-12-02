@@ -14,8 +14,8 @@
   --panel-1: #b5532f;   /* Listen */
   --panel-2: #d9b56a;   /* Shows */
   --panel-3: #4f6b4a;   /* Merch */
-  --panel-4: #2e3a55;   /* Newsletter */
-  --ink: #f4eee2;       /* text colour on the panels */
+  --panel-4: #8fa3b8;   /* Newsletter */
+  --ink: #1b1b1b;       /* colour of the text AND the drawings */
 }
 
 * { box-sizing: border-box; }
@@ -52,7 +52,14 @@ body {
 .panel:nth-child(3) { background-color: var(--panel-3); /* background-image: url("images/texture-3.jpg"); */ }
 .panel:nth-child(4) { background-color: var(--panel-4); /* background-image: url("images/texture-4.jpg"); */ }
 
-.symbol { width: 72px; height: 72px; }   /* the little icon in each panel */
+/* Each symbol is your drawing used as a stencil (a "mask"),
+   filled with the --ink colour. Change --ink and the drawings change too. */
+.symbol {
+  width: clamp(140px, 17vw, 260px); aspect-ratio: 1;
+  background-color: var(--ink);
+  -webkit-mask: var(--img) center / contain no-repeat;
+          mask: var(--img) center / contain no-repeat;
+}
 .label  { font-style: italic; font-size: clamp(1.4rem, 2.4vw, 2.2rem); }
 
 /* ---- On a tablet: two by two ---- */
@@ -63,7 +70,7 @@ body {
 @media (max-width: 560px) {
   .name { position: absolute; }
   .panels { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); height: 100svh; }
-  .symbol { width: 48px; height: 48px; }
+  .symbol { width: 110px; }
   .panel:first-child { padding-top: 56px; }  /* room for your name */
 }
 
