@@ -5,24 +5,220 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shows · Michael Llewellyn</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+      /* ---- SHOWS PAGE (mock-up) ---- */
+      .tour { min-height: 100vh; padding: 28px max(16px, calc((100% - 1048px) / 2)) 48px; position: relative; }
+      .tour::after { content:""; position:absolute; inset:0; pointer-events:none; opacity: var(--grain); mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+      .top { display:flex; justify-content:space-between; align-items:baseline; }
+      .home { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700; letter-spacing:-.05em; font-size:1.5rem; color:var(--ink); text-decoration:none; }
+      .menu a { color:var(--ink); text-decoration:none; margin-left:18px; }
+      .menu a.on { border-bottom:1.5px solid var(--ink); }
+      .boxed { text-align:center; margin:64px 0 22px; }
+      .boxed span { border:1px solid var(--ink); padding:3px 10px; }
+
+      /* The three clips, side by side like the triptych reference. Each one drifts slowly. */
+      .clips { display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .clip { aspect-ratio: 3 / 4; overflow:hidden; position:relative; }
+      .clip i { position:absolute; inset:-8%; background-size:cover; }
+      .c1 i { background-image:url(images/live-streaks-bw5.jpg); background-position:50% 62%; animation: drift 14s ease-in-out infinite alternate; }
+      .c2 i { background-image:url(images/live-band-bw5.jpg); background-position:44% 40%; animation: push 18s ease-in-out infinite alternate; }
+      @keyframes drift { from { transform: translateX(-4%) scale(1.02); filter: blur(0); } to { transform: translateX(4%) scale(1.06); filter: blur(1.5px); } }
+      @keyframes push  { from { transform: scale(1); } to { transform: scale(1.12) translateY(-2%); } }
+      @media (prefers-reduced-motion: reduce) { .clip i { animation: none; } }
+      .cap { display:flex; justify-content:space-between; margin-top:10px; }
+
+      .head { display:grid; grid-template-columns: 1fr auto; align-items:end; margin:56px 0 18px; gap: 16px; }
+      .head h1 { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700; letter-spacing:-.05em; line-height:.9; font-size: clamp(3rem, 8vw, 6.4rem); margin:0; }
+      .head .stamp { transform: rotate(-3deg); }
+      .head p { text-align:right; }
+
+      /* The dates: one row per show. The row fills with the Shows red when you hover. */
+      .dates { list-style:none; margin:0; padding:0; border-top:1.5px solid var(--ink); }
+      .leg { padding:22px 0 8px; font-weight:700; }
+      .leg span { display:inline-block; width:56px; }
+      .show { position:relative; display:grid; grid-template-columns: 56px 170px 1fr 1fr 130px; align-items:baseline; gap:12px;
+              padding:12px 0; border-bottom:1px solid rgba(27,27,27,.25); color:var(--ink); text-decoration:none; }
+      .show::before { content:""; position:absolute; inset:0 -12px; z-index:-1; background: var(--panel-2); opacity:0; transition: opacity .35s; }
+      .show:hover::before { opacity:.82; }
+      .dates { isolation:isolate; }
+      .date { font-style:italic; font-size:1.35rem; }
+      .town { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700; letter-spacing:-.03em; font-size:1.15rem; }
+      .tix  { font-style:italic; font-size:1.05rem; text-align:right; }
+      .foot { display:flex; justify-content:space-between; margin-top:56px; }
+
+      @media (max-width: 700px) {
+        .menu a { margin-left:10px; }
+        .boxed { margin-top:36px; }
+        .clips { gap:8px; }
+        .head { grid-template-columns: 1fr; margin-top:36px; }
+        .head p { text-align:left; }
+        .show { grid-template-columns: 34px 1fr auto; grid-template-areas: "no date tix" "no town town" "no venue venue"; row-gap:2px; }
+        .no { grid-area:no; } .date { grid-area:date; } .town { grid-area:town; } .venue { grid-area:venue; } .tix { grid-area:tix; font-size:.95rem; }
+        .leg span { width:34px; }
+      }
+    </style>
+<style>body,.tour{background:url(images/paper-aged3.jpg) center top/100% auto repeat-y, #ece2cc}
+ .tour::after{opacity:.2}
+ .clip{mix-blend-mode:multiply} 
+ .show{border-bottom-color:rgba(27,27,27,.3)}
+
+ .clips{grid-template-columns:1fr 1fr;gap:6px;width:72%;margin:0 auto}
+ .cap{width:72%;margin-left:auto;margin-right:auto}
+ .head h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+ @media (max-width:700px){.clips,.cap{width:100%}}
+</style>
   </head>
   <body>
-  <div class="page">
-    <!-- The menu. Same on every page so people can get around. -->
-    <p>
-      <a href="index.html">Home</a>
-      <a href="tour.html">Shows</a>
-      <a href="merch.html">Merch</a>
-    </p>
-
-    <h1>Shows</h1>
-
-    <!-- Each show is one block like this. To add a show, copy a block and change the details. -->
-    <div class="show">
-      <p><strong>Placeholder date</strong> · Placeholder venue, Town</p>
-      <p>Price TBC · <a href="#">Tickets</a></p>
+  <main class="tour lift">
+    <div class="top">
+      <a class="home" href="index.html">michael llewellyn.</a>
+      <nav class="menu tiny"><a href="#">Listen</a><a class="on" href="tour.html">Shows</a><a href="merch.html">Merch</a><a href="#">Watch</a></nav>
     </div>
 
+    <p class="boxed tiny"><span>— Strange Horses · tour of Aotearoa —</span></p>
+
+    <div class="clips">
+      <div class="clip c1"><i></i></div>
+      <div class="clip c2"><i></i></div>
     </div>
+    <div class="cap tiny"><span>Plates 01–02. Live.</span><span>Photos: Fran Scrimgeour</span></div>
+
+    <div class="head">
+      <h1>march tour.</h1>
+      <div>
+        <p class="stamp tiny" style="margin-left:auto;display:table">Tickets on sale Mon 18 Jan</p>
+        <p class="tiny" style="margin-top:12px">1 — 28 March 2027<br>14 shows · north to south</p>
+      </div>
+    </div>
+
+    <ol class="dates">
+      <li class="leg tiny"><span>I.</span> North</li>
+      <li><a class="show" href="#">
+        <span class="no tiny">01</span>
+        <span class="date">Wed 3 Mar</span>
+        <span class="town">Whangārei</span>
+        <span class="venue tiny">Woolshed</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li><a class="show" href="#">
+        <span class="no tiny">02</span>
+        <span class="date">Thu 4 Mar</span>
+        <span class="town">Warkworth</span>
+        <span class="venue tiny">The Church</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li><a class="show" href="#">
+        <span class="no tiny">03</span>
+        <span class="date">Fri 5 Mar</span>
+        <span class="town">Whitianga</span>
+        <span class="venue tiny">Monkey Playhouse</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li><a class="show" href="#">
+        <span class="no tiny">04</span>
+        <span class="date">Sat 6 Mar</span>
+        <span class="town">Tauranga</span>
+        <span class="venue tiny">Venue TBC</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li><a class="show" href="#">
+        <span class="no tiny">05</span>
+        <span class="date">Sun 7 Mar</span>
+        <span class="town">Tāmaki Makaurau</span>
+        <span class="venue tiny">House concert</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li class="leg tiny"><span>II.</span> Wellington</li>
+      <li><a class="show" href="#">
+        <span class="no tiny">06</span>
+        <span class="date">Sun 14 Mar</span>
+        <span class="town">Te Whanganui-a-Tara</span>
+        <span class="venue tiny">HBC MiniFest</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li class="leg tiny"><span>III.</span> Lower North</li>
+      <li><a class="show" href="#">
+        <span class="no tiny">07</span>
+        <span class="date">Wed 17 Mar</span>
+        <span class="town">Te Awanga</span>
+        <span class="venue tiny">Winery estate</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li><a class="show" href="#">
+        <span class="no tiny">08</span>
+        <span class="date">Thu 18 Mar</span>
+        <span class="town">Palmerston North</span>
+        <span class="venue tiny">Snails</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li><a class="show" href="#">
+        <span class="no tiny">09</span>
+        <span class="date">Fri 19 Mar</span>
+        <span class="town">Whanganui</span>
+        <span class="venue tiny">Porridge Watson</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li><a class="show" href="#">
+        <span class="no tiny">10</span>
+        <span class="date">Sat 20 Mar</span>
+        <span class="town">Taranaki</span>
+        <span class="venue tiny">Venue TBC</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li class="leg tiny"><span>IV.</span> South</li>
+      <li><a class="show" href="#">
+        <span class="no tiny">11</span>
+        <span class="date">Wed 24 Mar</span>
+        <span class="town">Blenheim</span>
+        <span class="venue tiny">Brayshaw Park Chapel</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li><a class="show" href="#">
+        <span class="no tiny">12</span>
+        <span class="date">Thu 25 Mar</span>
+        <span class="town">Ōtautahi</span>
+        <span class="venue tiny">Space Academy</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li><a class="show" href="#">
+        <span class="no tiny">13</span>
+        <span class="date">Fri 26 Mar</span>
+        <span class="town">Hāwea</span>
+        <span class="venue tiny">House concert</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+      <li><a class="show" href="#">
+        <span class="no tiny">14</span>
+        <span class="date">Sat 27 Mar</span>
+        <span class="town">Arrowtown</span>
+        <span class="venue tiny">Big Beautiful Ball</span>
+        <span class="tix">tickets 18 Jan</span>
+      </a></li>
+    </ol>
+
+    <div class="foot tiny"><span>02 / 05</span><span>All dates TBC until announced</span><span>MMXXVII</span></div>
+  </main>
+
+    <!-- THE NEWSLETTER. It sits underneath the poster above.
+         When you scroll down, the poster slides up and away and this is revealed. -->
+    <section class="newsletter" id="newsletter">
+      <img class="hand-name" src="images/name-handwritten.png" alt="Michael Llewellyn, handwritten">
+      <h2 class="hand">newsletter.</h2>
+      <p class="hand small">early drops, photos, ramblings &amp; dreams.</p>
+
+      <!-- The sign-up box. People type their email and press the button; it goes straight to Substack.
+           TODO: swap YOURNAME for your Substack address (e.g. michaelllewellyn.substack.com). -->
+      <form class="signup" action="https://YOURNAME.substack.com/api/v1/free?nojs=true" method="post">
+        <label class="tiny" for="email">Your email</label>
+        <div class="signup-row">
+          <input id="email" type="email" name="email" placeholder="you@email.com" required>
+          <button class="hand" type="submit">sign me up</button>
+        </div>
+      </form>
+
+      <p class="tiny newsletter-foot">On Substack. Unsubscribe any time.</p>
+    </section>
+
   </body>
 </html>

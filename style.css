@@ -144,6 +144,9 @@ body {
   .label { font-size: 0.95rem; }
 }
 
+/* Every other page sits in a "lift" layer too, so the newsletter is underneath it at the bottom */
+.lift { position: relative; z-index: 1; min-height: 100vh; background: var(--paper); box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12); }
+
 /* ============================================================
    NEWSLETTER: white, handwritten, hidden underneath the poster.
    "sticky, bottom 0" pins it to the bottom of the screen, behind
