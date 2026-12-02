@@ -41,31 +41,32 @@
 .plate{aspect-ratio:3/2;overflow:hidden;background:#fff;display:block!important;padding:0!important;margin:0!important;width:100%;max-width:none;position:static;transform:none}.plate img{width:100%;height:100%;object-fit:cover;display:block}
 .plate.vinyl img{object-fit:contain;transform:scale(1.05)}
 .buy{position:relative;display:grid;grid-template-columns:1fr auto 60px;align-items:baseline;gap:12px;padding:13px 0;margin-top:22px;border-top:1px solid rgba(27,27,27,.35);color:var(--ink);text-decoration:none;isolation:isolate}
-.buy::before{content:"";position:absolute;inset:0 -9.3%;z-index:-1;background:var(--panel-3);opacity:0;transition:opacity .35s}
-.buy:hover::before,.buy.demo::before{opacity:.82}
+.buy::before{content:"";position:absolute;inset:0 -6.82%;z-index:-1;background:var(--panel-3);opacity:0;transition:opacity .35s}
+.buy:hover::before,.buy.demo::before,a.sleeve:hover .buy::before{opacity:.82}
+a.sleeve{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:transform .35s}a.sleeve:hover{transform:translateY(-3px)}
 .price{font-style:italic;font-size:1.3rem}.go{text-align:right;font-style:italic}
 .intro{display:flex;justify-content:space-between;align-items:end;margin:56px 0 26px}
 .intro h1{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.05em;line-height:.9;font-size:clamp(2.6rem,6vw,4.6rem);margin:0}
 .foot{display:flex;justify-content:space-between;margin-top:56px}
 @media(max-width:700px){.corner.low{gap:14px;flex-wrap:wrap}}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:34px}.plate{aspect-ratio:1/1}@media(max-width:700px){.pair{grid-template-columns:1fr}}</style></head><body><main class="tour lift"><div class="top"><a class="home" href="index.html">michael llewellyn<span class="dot">.</span></a>
-<nav class="menu tiny"><a href="listen.html">Listen</a><a href="tour.html">Shows</a><a class="on" href="merch.html">Merch</a><a href="watch.html">Watch</a><a href="contact.html">Contact</a></nav></div><div class="intro"><h1>merch<span class="dot">.</span></h1><p class="stamp tiny" style="transform:rotate(-3deg)">Two things, for now</p></div><div class="pair"><article class="sleeve">
+<nav class="menu tiny"><a href="listen.html">Listen</a><a href="tour.html">Shows</a><a class="on" href="merch.html">Merch</a><a href="watch.html">Watch</a><a href="contact.html">Contact</a></nav></div><div class="intro"><h1>merch<span class="dot">.</span></h1><p class="stamp tiny" style="transform:rotate(-3deg)">Two things, for now</p></div><div class="pair"><a class="sleeve" href="https://buy.stripe.com/test_3cIcMY8Vi3xr2ZRfGB5Vu01">
  <div class="corner"><span>Michael Llewellyn</span><span>Oh My Darling</span></div>
  
  <div class="plate vinyl"><img src="images/merch/omd-vinyl.jpg" alt="Oh My Darling Vinyl LP"></div>
  
  <div class="corner low"><span>12-inch</span><span>Black vinyl</span><span>Side A · Side B</span><span class="m">Vinyl LP</span></div>
- <a class="buy" href="https://buy.stripe.com/test_3cIcMY8Vi3xr2ZRfGB5Vu01">  <!-- Stripe SANDBOX link: swap for live before launch -->
- <span class="tiny">Item 01</span><span class="price">$50</span><span class="go tiny">buy</span></a>
-</article><article class="sleeve">
+ <span class="buy">  <!-- Stripe SANDBOX link: swap for live before launch -->
+ <span class="tiny">Item 01</span><span class="price">$50</span><span class="go tiny">buy</span></span>
+</a><a class="sleeve" href="https://buy.stripe.com/test_5kQdR2b3q6JD57Z6615Vu00">
  <div class="corner"><span>Michael Llewellyn</span><span>I’m Gorgeous</span></div>
  
  <div class="plate tee"><img src="images/merch/tee-im-gorgeous.jpg" alt="I’m Gorgeous T-shirt"></div>
  
  <div class="corner low"><span>White cotton</span><span>S · M · L · XL</span><span>Four symbols</span><span class="m">T-shirt</span></div>
- <a class="buy" href="https://buy.stripe.com/test_5kQdR2b3q6JD57Z6615Vu00">  <!-- Stripe SANDBOX link: swap for live before launch -->
- <span class="tiny">Item 02</span><span class="price">$40</span><span class="go tiny">buy</span></a>
-</article></div><div class="foot tiny"><span>Posted from Aotearoa</span><span>MMXXVII</span></div></main>
+ <span class="buy">  <!-- Stripe SANDBOX link: swap for live before launch -->
+ <span class="tiny">Item 02</span><span class="price">$40</span><span class="go tiny">buy</span></span>
+</a></div><div class="foot tiny"><span>Posted from Aotearoa</span><span>MMXXVII</span></div></main>
 
     <!-- THE NEWSLETTER. It sits underneath the poster above.
          When you scroll down, the poster slides up and away and this is revealed. -->
