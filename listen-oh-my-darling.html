@@ -168,6 +168,7 @@
     ms.setActionHandler('previoustrack',()=>{ if(audio.currentTime>3) audio.currentTime=0; else load(cur-1); });
     ms.setActionHandler('nexttrack',()=>load(cur+1));
     try{ ms.setActionHandler('seekto',e=>{audio.currentTime=e.seekTime}); }catch(e){}
+    try{ ms.setActionHandler('seekbackward',null); ms.setActionHandler('seekforward',null); }catch(e){}
   }
 })();
 </script>
