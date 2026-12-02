@@ -59,12 +59,12 @@
 .item .main img{width:100%;display:block}.thumbs{display:flex;gap:10px;margin-top:10px}.thumbs img{width:72px;height:72px;object-fit:cover;opacity:.6;cursor:pointer}.thumbs img.on{opacity:1}
 .item h1{font-style:italic;font-weight:400;font-size:2.4rem;margin:8px 0 2px;line-height:1}.price{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:1.1rem;margin:10px 0 24px}
 @media(max-width:760px){.item{grid-template-columns:1fr;gap:26px}}
-</style></head><body><main class="tour lift"><div class="top"><a class="home" href="index.html">michael llewellyn<span class="dot">.</span></a>
+</style><link rel="stylesheet" href="basket.css"></head><body><main class="tour lift"><div class="top"><a class="home" href="index.html">michael llewellyn<span class="dot">.</span></a>
 <nav class="menu tiny"><a href="listen.html">Listen</a><a href="tour.html">Shows</a><a class="on" href="merch.html">Merch</a><a href="watch.html">Watch</a><a href="contact.html">Contact</a></nav></div>
 <a class="back tiny" href="merch.html">← All merch</a>
 <article class="item"><div class="main"><img id="big" src="images/merch/omd-vinyl.jpg" alt="Oh My Darling Vinyl"><div class="thumbs"><img class="on" src="images/merch/omd-vinyl.jpg" alt=""><img src="images/omd/vinyl.jpg" alt=""><img src="images/omd/beret.jpg" alt=""></div></div>
 <div><p class="lbl">Item 01 · Vinyl LP</p><h1>&lsquo;Oh My Darling&rsquo;<span class="dot">.</span></h1><p class="price">$50 NZD</p>
-<p>[Michael&rsquo;s few lines about the record go here.]</p><ul class="specs"><li><span>Format</span><span>12-inch LP, black vinyl</span></li><li><span>Tracks</span><span>10 · Side A + Side B</span></li><li><span>Includes</span><span>Download code</span></li><li><span>Ships</span><span>From Aotearoa</span></li></ul><a class="btn" href="https://buy.stripe.com/test_3cIcMY8Vi3xr2ZRfGB5Vu01">Buy · $50</a><p class="ship">NZ Post $8 · or pick up free at a show · Secure checkout by Stripe</p></div></article></main>
+<p>[Michael&rsquo;s few lines about the record go here.]</p><ul class="specs"><li><span>Format</span><span>12-inch LP, black vinyl</span></li><li><span>Tracks</span><span>10 · Side A + Side B</span></li><li><span>Includes</span><span>Download code</span></li><li><span>Ships</span><span>From Aotearoa</span></li></ul><a class="btn" href="#" data-add="omd-vinyl">Add to order · $50</a><p class="added"></p><p class="ship">NZ Post $8 · or pick up free at a show · Pay securely with Stripe</p></div></article></main>
 <!-- THE NEWSLETTER. It sits underneath the poster above.
          When you scroll down, the poster slides up and away and this is revealed. -->
     <section class="newsletter" id="newsletter">
@@ -78,4 +78,5 @@
     </section>
 
   <script>document.querySelectorAll(".thumbs img").forEach(t=>t.addEventListener("click",()=>{document.getElementById("big").src=t.src;document.querySelectorAll(".thumbs img").forEach(x=>x.classList.toggle("on",x===t))}));</script>
+<script src="basket.js"></script>
 </body></html>

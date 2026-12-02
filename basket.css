@@ -1,0 +1,21 @@
+/* THE ORDER (basket). Only on merch pages. The bar only shows once something's added. */
+.bag{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fcfaf6;border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(16px,calc((100% - 1048px)/2));font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transform:translateY(110%);transition:transform .4s}
+.bag.show{transform:none}
+.bag b{font-weight:700}.bag .go{border-bottom:1.5px solid var(--panel-1);white-space:nowrap}
+.order{position:fixed;inset:0;z-index:60;background:rgba(27,27,27,.25);display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .3s}
+.order.open{opacity:1;pointer-events:auto}
+.order>div{width:min(420px,100%);height:100%;overflow:auto;background:#fcfaf6 url(images/paper-aged3.jpg) center/cover;padding:34px 30px;box-sizing:border-box;box-shadow:-20px 0 40px -20px rgba(0,0,0,.3);transform:translateX(100%);transition:transform .4s}
+.order.open>div{transform:none}
+.order .x{float:right;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink);line-height:1}
+.order h2{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.05em;font-size:2.6rem;margin:0 0 20px}
+.order ul{list-style:none;padding:0;margin:0;border-top:1.5px solid var(--ink)}
+.order li{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(27,27,27,.22)}
+.order li img{width:54px;height:54px;object-fit:cover}
+.order .t{font-style:italic;font-size:1.1rem}
+.order .q{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.72rem;letter-spacing:.06em;opacity:.8;margin-top:4px}
+.order .q button{background:none;border:1px solid var(--ink);width:22px;height:22px;cursor:pointer;margin:0 4px;font-size:.8rem;color:var(--ink)}
+.order .tot{display:flex;justify-content:space-between;margin:18px 0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.85rem}
+.order .err{color:#b3261e;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.8rem;min-height:1em}
+.sizes span{user-select:none}
+.added{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.72rem;margin-top:10px;min-height:1em}
+body.has-bag{padding-bottom:56px}
