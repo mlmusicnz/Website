@@ -32,7 +32,13 @@ body {
   text-align: center; margin: 0; z-index: 2;
   pointer-events: none;   /* clicks go through to the panels */
 }
-.name img { width: clamp(220px, 33vw, 520px); height: auto; }   /* your handwritten name */
+/* Your name: heavy, tight, lowercase, like the "melchior." reference */
+.name {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 700; text-transform: lowercase;
+  font-size: clamp(2rem, 3.8vw, 3.6rem); letter-spacing: -0.045em; line-height: 1;
+  color: var(--ink);
+}
 
 /* ---- The four panels: side by side on a computer ---- */
 .panels {
@@ -95,7 +101,7 @@ body {
   .name { position: absolute; }
   .panels { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); height: 100svh; }
   .panel .symbol { width: 88px; }
-  .name img { width: 62vw; }
+  .name { font-size: 2rem; }
   .panel .symbol { top: 50%; }
   .panel .label { top: 88%; font-size: 1.3rem; }
   .panel:first-child .symbol { top: 57%; }  /* room for your name */
