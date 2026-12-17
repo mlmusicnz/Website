@@ -1,5 +1,6 @@
 /* FULL-SCREEN ART on the record pages (see artview.js) */
 .record .print img { cursor: zoom-in; }
+.artview img { cursor: pointer; }
 .artview { position: fixed; inset: 0; z-index: 200; background: var(--paper-texture), var(--paper, #fcfaf6); display: flex; align-items: center; justify-content: center; padding: 4vmin; opacity: 0; transition: opacity .3s; cursor: zoom-out; }
 .artview[hidden] { display: none; }
 .artview.on { opacity: 1; }
@@ -7,3 +8,8 @@
 .artview.on img { transform: none; }
 .artview-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 18px max(16px, 4vmin); color: var(--ink); }
 .artview-bar button { color: var(--ink); background: none; border: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; padding: 6px 0; }
+.artview { transition: opacity .3s, background-color .4s; }
+.artview.dark { background: #000; }
+.artview.dark img { box-shadow: none; }
+.artview-bar { transition: opacity .3s; }
+.artview.dark .artview-bar { opacity: 0; pointer-events: none; }
