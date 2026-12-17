@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Listen · Michael Llewellyn</title>
     <link rel="stylesheet" href="style.css">
+  <style>
+    .card img{cursor:zoom-in}
+    .artview{position:fixed;inset:0;z-index:200;background:#12110f;display:flex;align-items:center;justify-content:center;padding:4vmin;opacity:0;transition:opacity .3s;cursor:zoom-out}
+    .artview[hidden]{display:none}
+    .artview.on{opacity:1}
+    .artview img{max-width:100%;max-height:calc(100vh - 90px);width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform .35s}
+    .artview.on img{transform:none}
+    .artview-bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:18px max(16px,4vmin);color:#f3eee4}
+    .artview-bar a,.artview-bar button{color:#f3eee4;background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:none;cursor:pointer;padding:6px 0}
+    .artview-bar a{border-bottom:1px solid currentColor}
+  </style>
   </head>
   <body>
 
@@ -40,7 +51,7 @@
           <span class="card-meta tiny"><span>Michael Llewellyn</span><span>03 / 03</span></span>
         </a>
         </div>
-        <p class="hint tiny">Scroll to flip through · click to open</p>
+        <p class="hint tiny">Scroll to flip through · tap a cover to see it big</p>
       </div>
     </div>
   </main>
@@ -97,6 +108,25 @@
       window.scrollTo({ top: (i / (last + 0.35)) * (area.offsetTop + range) + 2, behavior: 'smooth' });
     }));
     requestAnimationFrame(draw);
+  </script>
+  <!-- FULL-SCREEN ART: tap a cover in the stack and it fills the screen. Tap anywhere (or Esc) to close. -->
+  <div class="artview" id="artview" role="dialog" aria-modal="true" aria-label="Album art" hidden>
+    <img alt="">
+    <div class="artview-bar tiny"><a class="artview-open" href="#">Open the record →</a><button class="artview-x" type="button">Close ×</button></div>
+  </div>
+  <script>
+    (function(){
+      const v=document.getElementById('artview'), im=v.querySelector('img'), go=v.querySelector('.artview-open');
+      const close=()=>{ v.classList.remove('on'); setTimeout(()=>{ v.hidden=true; },300); document.body.style.overflow=''; };
+      document.querySelectorAll('.card img').forEach(img=>img.addEventListener('click',e=>{
+        e.preventDefault(); e.stopPropagation();
+        const card=img.closest('.card');
+        im.src=img.src; im.alt=img.alt; go.href=card.getAttribute('href');
+        v.hidden=false; requestAnimationFrame(()=>v.classList.add('on')); document.body.style.overflow='hidden';
+      }));
+      v.addEventListener('click',e=>{ if(!e.target.closest('.artview-open')) close(); });
+      addEventListener('keydown',e=>{ if(e.key==='Escape'&&!v.hidden) close(); });
+    })();
   </script>
   </body>
 </html>
