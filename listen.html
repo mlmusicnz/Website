@@ -115,17 +115,33 @@
     <div class="artview-bar tiny"><a class="artview-open" href="#">Open the record →</a><button class="artview-x" type="button">Close ×</button></div>
   </div>
   <script>
+    // Full-screen art: swipe up / down (or scroll, or arrow keys) to move between records. Tap to close.
     (function(){
       const v=document.getElementById('artview'), im=v.querySelector('img'), go=v.querySelector('.artview-open');
+      const cs=[...document.querySelectorAll('.deck .card')];
+      let at=0, busy=false;
+      function show(i){ at=i; const c=cs[i], img=c.querySelector('img'); im.src=img.src; im.alt=img.alt; go.href=c.getAttribute('href'); }
+      function move(d){
+        const n=at+d; if(busy||n<0||n>=cs.length) { im.animate([{transform:`translateY(${-d*14}px)`},{transform:'none'}],{duration:220}); return; }
+        busy=true;
+        im.animate([{transform:'none',opacity:1},{transform:`translateY(${-d*60}px)`,opacity:0}],{duration:180,easing:'ease-in'}).onfinish=()=>{
+          show(n);
+          im.animate([{transform:`translateY(${d*60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'}).onfinish=()=>{busy=false;};
+        };
+      }
       const close=()=>{ v.classList.remove('on'); setTimeout(()=>{ v.hidden=true; },300); document.body.style.overflow=''; };
-      document.querySelectorAll('.card img').forEach(img=>img.addEventListener('click',e=>{
-        e.preventDefault(); e.stopPropagation();
-        const card=img.closest('.card');
-        im.src=img.src; im.alt=img.alt; go.href=card.getAttribute('href');
+      cs.forEach((c,i)=>c.querySelector('img').addEventListener('click',e=>{
+        e.preventDefault(); e.stopPropagation(); show(i);
         v.hidden=false; requestAnimationFrame(()=>v.classList.add('on')); document.body.style.overflow='hidden';
       }));
-      v.addEventListener('click',e=>{ if(!e.target.closest('.artview-open')) close(); });
-      addEventListener('keydown',e=>{ if(e.key==='Escape'&&!v.hidden) close(); });
+      let y0=null, moved=false;
+      v.addEventListener('touchstart',e=>{ y0=e.touches[0].clientY; moved=false; },{passive:true});
+      v.addEventListener('touchmove',e=>{ e.preventDefault(); if(y0!==null&&Math.abs(e.touches[0].clientY-y0)>10) moved=true; },{passive:false});
+      v.addEventListener('touchend',e=>{ if(y0===null) return; const dy=e.changedTouches[0].clientY-y0; y0=null; if(Math.abs(dy)>45) move(dy<0?1:-1); });
+      let wt=0; v.addEventListener('wheel',e=>{ e.preventDefault(); const now=Date.now(); if(now-wt<500||Math.abs(e.deltaY)<8) return; wt=now; move(e.deltaY>0?1:-1); },{passive:false});
+      v.addEventListener('click',e=>{ if(moved){ moved=false; return; } if(!e.target.closest('.artview-open')) close(); });
+      addEventListener('keydown',e=>{ if(v.hidden) return;
+        if(e.key==='Escape') close(); else if(e.key==='ArrowDown'||e.key==='ArrowRight') move(1); else if(e.key==='ArrowUp'||e.key==='ArrowLeft') move(-1); });
     })();
   </script>
   </body>
